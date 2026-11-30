@@ -463,6 +463,8 @@ PUT /admin/home/layout
 
 **`entry_chips`（红会事业）**：配 `sourceType=category` + `target:"children"`（如 `{"categoryIds":[13],"includeChildren":false,"target":"children"}`）时，按该栏目子类别顺序渲染 6 个小卡片，名称=类别名、点击进 `/list/{id}`；`limitCount` 控制条数；没配或接口无数据时回落静态 6 项（`/list/425` 等）。`moreLink` 一般指向父栏目 `/list/13`。
 
+**「更多」按钮的例外**：`entry_grid`（信息公开）、`entry_chips`（红会事业）、`image_strip`（专题专栏）老站就没有「更多」，前端对这三个版式**强制不显示**（标题也不做链接），即使后台配了 `moreLink` 也不会出现；其余版式按 `moreLink` 渲染。
+
 **类别条目的跳转规则（`target=children` / `service_entries` 通用）**
 
 取子类别接口返回的 `templateType` 决定落地页，避免写死 id：

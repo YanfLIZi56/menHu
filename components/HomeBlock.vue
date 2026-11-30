@@ -5,9 +5,9 @@
 
     <template v-else>
       <div v-if="showTitle" class="titles">
-        <NuxtLink v-if="view.moreLink" :to="view.moreLink">{{ view.title }}</NuxtLink>
+        <NuxtLink v-if="canMore" :to="view.moreLink">{{ view.title }}</NuxtLink>
         <span v-else>{{ view.title }}</span>
-        <span v-if="view.moreLink" class="more">
+        <span v-if="canMore" class="more">
           <NuxtLink :to="view.moreLink">
             更多 <i class="layui-icon layui-icon-next" />
           </NuxtLink>
@@ -66,6 +66,12 @@ const view = computed<HomeBlock>(() => ({
   ...props.block,
   items: blockItems.value ?? [],
 }))
+
+/** 这三个版块老站就没有「更多」和可点标题，即使后台配了 moreLink 也不显示 */
+const NO_MORE_STYLES = new Set(['entry_grid', 'entry_chips', 'image_strip'])
+const canMore = computed(
+  () => Boolean(props.block.moreLink) && !NO_MORE_STYLES.has(props.block.styleKey),
+)
 
 const styleComponent = computed(() => STYLE_COMPONENTS[props.block.styleKey] ?? HomeBlockTextList)
 

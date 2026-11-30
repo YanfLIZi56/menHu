@@ -2,11 +2,15 @@
   <div class="hb-text-wrap">
     <ul v-if="items.length" class="hb-text-list">
       <li v-for="item in items" :key="item.id">
-        <NuxtLink :to="item.link && /^https?:/.test(item.link) ? item.link : `/article/${item.id}`" :title="item.title">
+        <NuxtLink
+          :to="item.link && /^https?:/.test(item.link) ? item.link : `/article/${item.id}`"
+          :title="item.title"
+        >
           <span class="hb-text-title">
             <i class="layui-icon layui-icon-right" style="font-size: 11px; color: #ccc" />
             {{ item.title }}
           </span>
+          <span v-if="showDate" class="hb-text-date">{{ item.publishAt }}</span>
           <div class="clearfix" />
         </NuxtLink>
       </li>
