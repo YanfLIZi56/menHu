@@ -71,7 +71,11 @@ export const useHomeBlockItems = (block: HomeBlock) =>
       if (block.sourceType === 'static') return []
 
       // 6) 直接子类别（target=children）：条目是类别，点进去是列表页
-      if (cfg.target === 'children') {
+      //    「网上办事」这类入口型版块即使只配 categoryIds 也按子类别取（顺序即渲染顺序）
+      const wantsChildren =
+        cfg.target === 'children' ||
+        (block.styleKey === 'service_entries' && block.sourceType === 'category')
+      if (wantsChildren) {
         const ids: number[] = Array.isArray(cfg.categoryIds) ? cfg.categoryIds : []
         const cats: any[] = []
         for (const id of ids) {

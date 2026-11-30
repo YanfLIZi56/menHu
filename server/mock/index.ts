@@ -195,7 +195,11 @@ function blockItems(block: HomeBlock) {
   if (block.sourceType === 'static') return []
 
   // category + target=children：取直接子类别（条目是类别，点进列表页）
-  if (cfg.target === 'children') {
+  // service_entries 版式即使只配 categoryIds 也按子类别取
+  const wantsChildren =
+    cfg.target === 'children' ||
+    (block.styleKey === 'service_entries' && block.sourceType === 'category')
+  if (wantsChildren) {
     const pids: number[] = Array.isArray(cfg.categoryIds) ? cfg.categoryIds : []
     return db.categories
       .filter((c) => pids.includes(Number(c.parentId)))
