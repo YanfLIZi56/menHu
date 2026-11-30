@@ -375,27 +375,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  line-height: 30px;
+  line-height: 28px;
   font-size: 14px;
-  color: #2d2d2d;
+  color: #666;
+  transition: all 0.3s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
 }
 
 .hb-text-title {
-  width: calc(100% - 90px);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  width: 100%;
 }
 
-.hb-text-date {
-  flex: none;
-  color: #999;
-  font-size: 12px;
-}
-
-.hb-text-list li a:hover,
-.hb-text-list li a:hover .hb-text-date {
-  color: #f00;
+.hb-text-list li a:hover {
+  color: rgb(157, 2, 2);
+  background: rgb(238, 238, 238);
+  padding: 10px 10px;
 }
 
 /* ---------------- 志愿服务（图文卡片） ---------------- */
@@ -498,6 +491,7 @@
 .hb-links ul li a:hover {
   color: #f00;
 }
+
 /* 封面兜底（未配图 / 加载失败）：显示 LOGO，等比完整不拉伸 */
 img.hb-fallback {
   object-fit: contain !important;
