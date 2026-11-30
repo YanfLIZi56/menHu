@@ -182,6 +182,33 @@
 
 栏目 id 建议沿用老站编号（412 新闻资讯、411 红会事业、415 公告公示…），这样历史外链与 SEO 权重可直接平移。
 
+#### 2.1 列表页左侧分组（替代菜单树推导）
+
+`GET /category/category/ListPage/{id}`
+
+菜单接口 `/category/category/menu` 只返回顶部可见栏目，首页专题/隐藏栏目进来会取不到左侧分组，因此列表页侧栏单独用这条接口。
+
+响应复用后台视图对象结构（`label / value / children`，`disabled` 前端忽略）：
+
+```json
+{
+  "msg": "操作成功",
+  "code": 200,
+  "data": {
+    "value": 24, "label": "专题专栏", "disabled": false,
+    "children": [
+      { "value": 25, "label": "学习宣传", "disabled": false, "children": [] },
+      { "value": 26, "label": "红十字教育", "disabled": false, "children": [] }
+    ]
+  }
+}
+```
+
+- `data` 是“当前栏目所在的**直接分组**”：当前栏目有子级 → 自身；没有子级 → 直接父级；已是顶层且无子级 → 自身。
+- 目录最多两级，`children` 只放直接子级，按 `sort` 升序。
+- 顶层目录只作分组标题，**不可点击**；`children` 才是可点的栏目。
+- 接口不可用时前端回落到菜单树推导（老后端兼容）。
+
 ### 3. 文章列表
 
 `GET /article/article/list?categoryId=&pageNum=&pageSize=&keyword=`

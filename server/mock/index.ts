@@ -439,6 +439,37 @@ export function handleMock(
   }
 
   // ---------------- 栏目 ----------------
+  // 列表页左侧分组：返回当前栏目所在的目录（当前有子级→自身，否则→直接父级）
+  const listPageCat = clean.match(/^category\/category\/ListPage\/(\d+)$/)
+  if (listPageCat && method === 'GET') {
+    const cid = Number(listPageCat[1])
+    const node = db.categories.find((c: any) => Number(c.id) === cid)
+    if (!node) return { code: 404, msg: '栏目不存在' }
+    const kids = db.categories.filter((c: any) => Number(c.parentId) === cid)
+    const group =
+      kids.length || Number(node.parentId) === 0
+        ? node
+        : db.categories.find((c: any) => Number(c.id) === Number(node.parentId)) ?? node
+    const groupKids = db.categories
+      .filter((c: any) => Number(c.parentId) === Number(group.id))
+      .sort((a: any, b: any) => Number(a.sort ?? 0) - Number(b.sort ?? 0))
+    return {
+      code: 200,
+      msg: '操作成功',
+      data: {
+        value: Number(group.id),
+        label: group.name,
+        disabled: false,
+        children: groupKids.map((c: any) => ({
+          value: Number(c.id),
+          label: c.name,
+          disabled: false,
+          children: [],
+        })),
+      },
+    }
+  }
+
   // 栏目的直接子类别（首页专题专栏等版块）
   const childCats = clean.match(/^category\/category\/items\/(\d+)$/)
   if (childCats && method === 'GET') {

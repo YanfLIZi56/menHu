@@ -67,11 +67,12 @@ NUXT_PUBLIC_FILE_BASE=http://127.0.0.1:8080    # 可选：上传图片域名，�
 | 方法 | 路径 | 用途 |
 | --- | --- | --- |
 | GET | `/category/category/menu` | 门户导航栏目树（含 templateType / isExternal） |
+| GET | `/category/category/ListPage/{id}` | 列表页左侧分组（顶层目录不可点，children 才是栏目） |
 | GET | `/article/article/menu/list?categoryId=&templateType=&pageNum=&pageSize=` | 栏目文章列表（列表页 + 首页各版块） |
 | GET | `/article/article/menu/{categoryId}?templateType=` | 单页栏目内容 |
 | GET | `/article/article/menu/info/{id}` | 文章详情（响应同 `menu/{categoryId}`） |
 | GET | `/system/banner/portalList` | 首页轮播图（字段 imageUrl / resourceType / openType） |
-| GET | `/portal/home` | 首页版块（骨架 + 条目一次返回，由 home_block 表驱动） |
+| GET | `/system/blockSet/portal/home` | 首页版块布局（只给配置，条目由各版块组件自取） |
 | GET/POST/PUT/DELETE | `/admin/home/blocks`、`/admin/home/layout` | 后台首页区块配置（管理端用，门户不调） |
 | POST | `/leaveMessage/leaveMessage` | 培训报名 / 留言 |
 

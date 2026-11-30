@@ -257,6 +257,26 @@ export const useApi = () => {
       }
     },
 
+    /**
+     * 列表页左侧分组（后台「视图对象」结构：label / value / children）
+     * 返回 data 是「当前栏目所在的分组」：当前有子级→自身，否则→直接父级。
+     */
+    async getListPageCategory(
+      id: number | string,
+    ): Promise<{ id: number; name: string; children: Array<{ id: number; name: string }> } | null> {
+      const res = await $fetch<any>(url(`/category/category/ListPage/${id}`))
+      const data = pickData(res)
+      if (!data || data.value === undefined) return null
+      return {
+        id: Number(data.value ?? data.id),
+        name: data.label ?? data.name ?? '',
+        children: (Array.isArray(data.children) ? data.children : []).map((c: any) => ({
+          id: Number(c.value ?? c.id),
+          name: c.label ?? c.name ?? '',
+        })),
+      }
+    },
+
     /** 栏目的直接子类别（首页「专题专栏」等版块用，点进去是列表页） */
     async getCategoryItems(id: number | string): Promise<
       Array<{ id: number; name: string; cover: string; sort: number; parentId: number }>

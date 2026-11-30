@@ -8,6 +8,10 @@
       <div class="navLeft">
         <div class="title">{{ groupName }}</div>
         <ul>
+          <!-- 顶层目录只作分组，不可点击；children 里的子目录才可点 -->
+          <li v-if="!sideCategories.length && groupName" class="this" :title="groupName">
+            {{ groupName }}
+          </li>
           <NuxtLink v-for="item in sideCategories" :key="item.id" :to="`/list/${item.id}`">
             <li :class="{ this: item.id === categoryId }" :title="item.name">
               {{ item.name }}
@@ -94,6 +98,17 @@ const api = useApi()
 const categoryId = computed(() => Number(route.params.id) || 412)
 const pageSize = 15
 
+/**
+ * 列表页左侧分组：走专用接口 /category/category/ListPage/{id}。
+ * 菜单接口只返回顶部可见栏目，首页专题/子类别进来会取不到分组，
+ * 所以侧栏单独用这个接口；接口不可用时再回落到菜单树推导。
+ */
+const { data: listPageCategory } = await useAsyncData(
+  () => `list-page-category-${categoryId.value}`,
+  () => api.getListPageCategory(categoryId.value).catch(() => null),
+  { watch: [categoryId] },
+)
+
 /** 门户栏目树（接口驱动，含 templateType 决定单页/列表） */
 const { data: menuTreeData } = await useAsyncData('portal-menu', () =>
   api.getMenuTree().catch(() => [] as MenuNode[]),
@@ -142,6 +157,11 @@ const childrenOf = (id: number) =>
 
 /** 当前栏目的名字 */
 const currentName = computed(() => {
+  const page = listPageCategory.value
+  if (page) {
+    const child = page.children.find((c) => c.id === categoryId.value)
+    return child?.name || page.name || '栏目'
+  }
   if (currentNode.value) return currentNode.value.name
   const cat = categories.value.find((c) => c.id === categoryId.value)
   return cat?.name || '栏目'
@@ -149,6 +169,8 @@ const currentName = computed(() => {
 
 /** 左侧导航分组：有子栏目就以自身为分组，否则用父级 */
 const groupCategory = computed(() => {
+  // 接口优先：直接就是「分组」本身
+  if (listPageCategory.value) return listPageCategory.value as any
   const current = categories.value.find((c) => c.id === categoryId.value)
   if (!current) return undefined
   if (childrenOf(current.id).length) return current
@@ -160,6 +182,8 @@ const groupCategory = computed(() => {
 const groupName = computed(() => groupCategory.value?.name ?? currentName.value)
 
 const sideCategories = computed(() => {
+  const page = listPageCategory.value
+  if (page) return page.children // 空则只显示不可点的分组名
   const group = groupCategory.value
   if (!group) return []
   const children = childrenOf(group.id)
