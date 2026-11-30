@@ -1,14 +1,8 @@
 <template>
   <ul class="hb-chips">
     <li v-for="item in entries" :key="item.name">
-      <a
-        v-if="item.external"
-        :href="item.link"
-        target="_blank"
-        rel="noopener"
-        >{{ item.name }}</a
-      >
-      <NuxtLink v-else :to="item.link">{{ item.name }}</NuxtLink>
+      <a v-if="item.external" :href="item.link" target="_blank" rel="noopener" :title="item.name">{{ item.name }}</a>
+      <NuxtLink v-else :to="item.link" :title="item.name">{{ item.name }}</NuxtLink>
     </li>
   </ul>
 </template>
