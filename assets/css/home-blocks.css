@@ -12,7 +12,7 @@
   align-items: stretch;
 }
 
-.home-grid > .hb {
+.home-grid>.hb {
   min-width: 0;
   overflow: hidden;
   background: #fff;
@@ -26,25 +26,30 @@
 
 /* 轮播位：固定高度铺满，图片等比裁切（cover）而不是拉伸，底部不留白 */
 .hb-banner {
-  height: 330px;
+  height: 100%;
 }
+
 .hb-banner .ad1 {
   width: 100%;
   height: 100%;
 }
+
 .hb-banner .ad1 .swiper-wrapper,
 .hb-banner .ad1 .swiper-slide {
   height: 100%;
 }
+
 /* 图片绝对定位铺满：既解决 img 行内基线造成的底部空隙，也避免不同尺寸图片被拉伸 */
 .hb-banner .ad1 .swiper-slide {
   position: relative;
 }
-.hb-banner .ad1 .swiper-slide > a,
-.hb-banner .ad1 .swiper-slide > div {
+
+.hb-banner .ad1 .swiper-slide>a,
+.hb-banner .ad1 .swiper-slide>div {
   display: block;
   height: 100%;
 }
+
 .hb-banner .ad1 img {
   position: absolute;
   top: 0;
@@ -55,22 +60,27 @@
   object-fit: cover;
   object-position: center center;
 }
+
 .hb-info,
 .hb-news {
   min-height: 473px;
 }
+
 .hb-specials {
   min-height: 160px;
 }
+
 .hb-cause,
 .hb-rescue,
 .hb-notice,
 .hb-volunteer {
   min-height: 252px;
 }
+
 .hb-donate {
   min-height: 516px;
 }
+
 .hb-links {
   min-height: 67px;
 }
@@ -86,6 +96,7 @@
 .hb-service-list {
   padding: 0 13px;
 }
+
 .hb-service-list ul li {
   display: flex;
   align-items: flex-start;
@@ -97,22 +108,27 @@
   background: #fff3f3;
   transition: all 0.3s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
 }
+
 .hb-service-list ul li:nth-child(2) {
   background: #fffdf6;
   color: #d3a60b;
 }
+
 .hb-service-list ul li:nth-child(3) {
   background: #f4feff;
   color: #2cb1bf;
 }
+
 .hb-service-list ul li:nth-child(4) {
   background: #f6f3fe;
   color: #6039c9;
 }
+
 .hb-service-list ul li:nth-child(5) {
   background: #f0e3e0;
   color: #ef7143;
 }
+
 .hb-service-list ul li i {
   display: block;
   width: 22%;
@@ -120,6 +136,7 @@
   line-height: 1.2;
   transition: all 0.3s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
 }
+
 .hb-service-list ul li .wenzi {
   width: 78%;
   padding-left: 5px;
@@ -128,10 +145,12 @@
   line-height: 1.5;
   text-align: left;
 }
+
 .hb-service-list ul li .wenzi span {
   font-size: 12px;
   font-weight: 500;
 }
+
 .hb-service-list ul li:hover i {
   font-size: 32px;
   color: #e00;
@@ -141,14 +160,17 @@
 .hb-entry-grid {
   padding: 0 13px 13px;
 }
+
 .hb-entry-list {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
+
 .hb-entry-list li {
   width: calc(50% - 6px);
 }
+
 .hb-entry-list li a {
   display: block;
   height: 61px;
@@ -161,18 +183,23 @@
   border-radius: 5px;
   transition: border-color 0.2s;
 }
+
 .hb-entry-list li a:hover {
   border-color: #cf2d2b;
 }
+
 .hb-entry-list li a i {
   font-size: 18px;
 }
+
 .hb-entry-list li a div {
   margin-top: 6px;
 }
+
 .hb-entry-promo {
   margin-top: 12px;
 }
+
 .hb-entry-promo img {
   width: 100%;
 }
@@ -184,9 +211,11 @@
   gap: 10px;
   padding: 0 13px;
 }
+
 .hb-chips li {
   width: calc(50% - 5px);
 }
+
 .hb-chips li a {
   display: block;
   padding: 10px 0;
@@ -198,6 +227,7 @@
   border-radius: 5px;
   transition: all 0.2s;
 }
+
 .hb-chips li a:hover {
   color: #f00;
   border-color: #f00;
@@ -207,23 +237,28 @@
 .hb-news-list {
   padding: 0 15px 10px;
 }
+
 .hb-news-lead {
   display: flex;
   gap: 15px;
   text-decoration: none;
 }
+
 .hb-news-lead-img {
   flex: none;
   width: 281px;
 }
+
 .hb-news-lead-img img {
   width: 100%;
   height: 170px;
 }
+
 .hb-news-lead-text {
   flex: 1;
   min-width: 0;
 }
+
 .hb-news-lead-text .title {
   font-size: 16px;
   line-height: 34px;
@@ -233,6 +268,7 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
+
 .hb-news-lead-text .contents {
   font-size: 14px;
   line-height: 32px;
@@ -242,10 +278,12 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 }
+
 .hb-news-lead:hover .title,
 .hb-news-lead:hover .contents {
   color: #f00;
 }
+
 .hb-news-rows li a {
   display: flex;
   align-items: center;
@@ -254,17 +292,20 @@
   font-size: 16px;
   color: #2d2d2d;
 }
+
 .hb-news-rows li a .title {
   width: calc(100% - 120px);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
 .hb-news-rows li a .date {
   color: #ccc;
   font-size: 14px;
   flex: none;
 }
+
 .hb-news-rows li a:hover,
 .hb-news-rows li a:hover .date {
   color: #f00;
@@ -277,14 +318,16 @@
   padding: 0 13px 13px;
   overflow: hidden;
 }
+
 .hb-strip a {
   flex: 1;
   min-width: 0;
   overflow: hidden;
 }
+
 .hb-strip a img {
   width: 100%;
-  height: 100px;
+  height: 141px;
 }
 
 /* ---------------- 应急救护（左图右列表） ---------------- */
@@ -293,18 +336,22 @@
   gap: 15px;
   padding: 0 13px 13px;
 }
+
 .hb-cover-left {
   flex: none;
   width: 38%;
 }
+
 .hb-cover-left img {
   width: 100%;
   height: 143px;
 }
+
 .hb-cover-right {
   flex: 1;
   min-width: 0;
 }
+
 .hb-cover-right li a {
   display: block;
   font-size: 16px;
@@ -314,6 +361,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
 .hb-cover-right li a:hover {
   color: #f00;
 }
@@ -322,6 +370,7 @@
 .hb-text-wrap {
   padding: 0 15px;
 }
+
 .hb-text-list li a {
   display: flex;
   align-items: center;
@@ -330,17 +379,20 @@
   font-size: 14px;
   color: #2d2d2d;
 }
+
 .hb-text-title {
   width: calc(100% - 90px);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
 .hb-text-date {
   flex: none;
   color: #999;
   font-size: 12px;
 }
+
 .hb-text-list li a:hover,
 .hb-text-list li a:hover .hb-text-date {
   color: #f00;
@@ -352,13 +404,16 @@
   gap: 15px;
   padding: 0 15px 15px;
 }
+
 .hb-card-list li {
   width: calc(33.33% - 10px);
 }
+
 .hb-card-list li img {
   width: 100%;
   height: 135px;
 }
+
 .hb-card-list li .title {
   font-size: 14px;
   line-height: 34px;
@@ -367,6 +422,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
 .hb-card-list li:hover .title {
   color: #cf2d2b;
 }
@@ -381,11 +437,13 @@
   font-size: 15px;
   border-top: 4px solid #f5f5f5;
 }
+
 .hb-friend-label {
   flex: none;
   margin-right: 10px;
   color: #f00;
 }
+
 .hb-friend-items {
   display: flex;
   flex-wrap: wrap;
@@ -393,13 +451,16 @@
   flex: 1;
   min-width: 0;
 }
+
 .hb-friend-items li {
   margin-right: 22px;
   color: #333;
 }
+
 .hb-friend-items li a {
   color: #333;
 }
+
 .hb-friend-items li a:hover {
   color: #f00;
 }
@@ -412,22 +473,27 @@
   line-height: 67px;
   font-size: 14px;
 }
+
 .hb-links-label {
   color: #f00;
   margin-right: 8px;
   flex: none;
 }
+
 .hb-links ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
 }
+
 .hb-links ul li {
   margin-right: 15px;
 }
+
 .hb-links ul li a {
   color: #2d2d2d;
 }
+
 .hb-links ul li a:hover {
   color: #f00;
 }
