@@ -106,259 +106,296 @@
       "parentId": 0,
       "name": "政策法规",
       "sort": 1,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 411,
       "parentId": 0,
       "name": "红会事业",
       "sort": 2,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 412,
       "parentId": 0,
       "name": "新闻资讯",
       "sort": 3,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 413,
       "parentId": 0,
       "name": "机构简介",
       "sort": 4,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 414,
       "parentId": 0,
       "name": "网上办事",
       "sort": 5,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 415,
       "parentId": 0,
       "name": "信息公开",
       "sort": 6,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 416,
       "parentId": 0,
       "name": "联系我们",
       "sort": 7,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 417,
       "parentId": 0,
       "name": "友情链接",
       "sort": 8,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 440,
       "parentId": 0,
       "name": "首页横幅海报",
       "sort": 9,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 441,
       "parentId": 0,
       "name": "专题专栏",
       "sort": 10,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 424,
       "parentId": 421,
       "name": "人道救助",
       "sort": 11,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 425,
       "parentId": 421,
       "name": "应急救援",
       "sort": 12,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 426,
       "parentId": 421,
       "name": "应急救护",
       "sort": 13,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 427,
       "parentId": 421,
       "name": "无偿献血",
       "sort": 14,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 428,
       "parentId": 421,
       "name": "造血干细胞捐献",
       "sort": 15,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 429,
       "parentId": 421,
       "name": "遗体和人体器官捐献",
       "sort": 16,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 453,
       "parentId": 411,
       "name": "红十字志愿服务与青少年工作",
       "sort": 17,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 423,
       "parentId": 411,
       "name": "红十字青少年",
       "sort": 18,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 454,
       "parentId": 411,
       "name": "红十字会员",
       "sort": 19,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 418,
       "parentId": 412,
       "name": "媒体报道",
       "sort": 20,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 419,
       "parentId": 412,
       "name": "红会动态",
       "sort": 21,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 420,
       "parentId": 412,
       "name": "交流合作",
       "sort": 22,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 452,
       "parentId": 412,
       "name": "党建专栏",
       "sort": 23,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 459,
       "parentId": 412,
       "name": "党史专栏",
       "sort": 24,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 446,
       "parentId": 413,
       "name": "机构简介",
       "sort": 25,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 444,
       "parentId": 413,
       "name": "领导机构",
       "sort": 26,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 445,
       "parentId": 413,
       "name": "内设机构",
       "sort": 27,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 432,
       "parentId": 414,
       "name": "我要求助",
       "sort": 28,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 433,
       "parentId": 414,
       "name": "我要捐款",
       "sort": 29,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 436,
       "parentId": 415,
       "name": "通知公告",
       "sort": 30,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 437,
       "parentId": 415,
       "name": "预决算公开",
       "sort": 31,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 438,
       "parentId": 415,
       "name": "捐赠公开",
       "sort": 32,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 460,
       "parentId": 415,
       "name": "志愿服务队",
       "sort": 33,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 456,
       "parentId": 415,
       "name": "活动公告",
       "sort": 34,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 421,
       "parentId": 411,
       "name": "三救三献",
       "sort": 35,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 422,
       "parentId": 0,
       "name": "红十字志愿服务与青少年工作",
       "sort": 36,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 453,
       "parentId": 422,
       "name": "红十字志愿服务与青少年工作",
       "sort": 37,
-      "visible": true
+      "visible": true,
+      "templateType": 1
     },
     {
       "id": 4421,
@@ -366,7 +403,8 @@
       "name": "学习宣传贯彻党的二十大精神",
       "sort": 1,
       "visible": true,
-      "cover": "/images/demo/ztzl-1.gif"
+      "cover": "/images/demo/ztzl-1.gif",
+      "templateType": 1
     },
     {
       "id": 4422,
@@ -374,7 +412,8 @@
       "name": "生命教育",
       "sort": 2,
       "visible": true,
-      "cover": "/images/demo/ztzl-2.gif"
+      "cover": "/images/demo/ztzl-2.gif",
+      "templateType": 1
     },
     {
       "id": 4423,
@@ -382,7 +421,8 @@
       "name": "专题专栏：学习贯彻党的二十届四中全会精神专题",
       "sort": 3,
       "visible": true,
-      "cover": "/images/demo/news-3.jpg"
+      "cover": "/images/demo/news-3.jpg",
+      "templateType": 1
     },
     {
       "id": 4424,
@@ -390,7 +430,8 @@
       "name": "专题专栏：生命教育 人道相伴",
       "sort": 4,
       "visible": true,
-      "cover": "/images/demo/news-4.jpg"
+      "cover": "/images/demo/news-4.jpg",
+      "templateType": 1
     },
     {
       "id": 4425,
@@ -398,7 +439,8 @@
       "name": "专题专栏：红十字博爱周",
       "sort": 5,
       "visible": true,
-      "cover": "/images/demo/news-1.jpg"
+      "cover": "/images/demo/news-1.jpg",
+      "templateType": 1
     },
     {
       "id": 4426,
@@ -406,14 +448,16 @@
       "name": "专题专栏：99公益日 一起做好事",
       "sort": 6,
       "visible": true,
-      "cover": "/images/demo/news-2.jpg"
+      "cover": "/images/demo/news-2.jpg",
+      "templateType": 1
     },
     {
       "id": 15,
       "parentId": 0,
       "name": "网上办事",
       "sort": 20,
-      "visible": false
+      "visible": false,
+      "templateType": 1
     },
     {
       "id": 151,
@@ -421,7 +465,8 @@
       "name": "我要加入会员",
       "sort": 1,
       "visible": false,
-      "cover": ""
+      "cover": "",
+      "templateType": 1
     },
     {
       "id": 152,
@@ -429,7 +474,8 @@
       "name": "成为志愿者",
       "sort": 2,
       "visible": false,
-      "cover": ""
+      "cover": "",
+      "templateType": 2
     },
     {
       "id": 153,
@@ -437,7 +483,8 @@
       "name": "我要捐赠",
       "sort": 3,
       "visible": false,
-      "cover": ""
+      "cover": "",
+      "templateType": 2
     },
     {
       "id": 154,
@@ -445,10 +492,22 @@
       "name": "我要求助",
       "sort": 4,
       "visible": false,
-      "cover": ""
+      "cover": "",
+      "templateType": 1
     }
   ],
   "articles": [
+    {
+      "id": 9901,
+      "categoryId": 152,
+      "title": "成为志愿者",
+      "summary": "前往广东志愿者信息管理服务平台注册。",
+      "cover": "",
+      "content": "<p>前往广东志愿者信息管理服务平台注册。</p>",
+      "publishTime": "2026-11-20",
+      "views": 0,
+      "link": "https://www.izyz.org/"
+    },
     {
       "id": 2252,
       "categoryId": 419,

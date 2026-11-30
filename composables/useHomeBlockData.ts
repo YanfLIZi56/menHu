@@ -11,6 +11,7 @@
  * 若接口已经返回了 items（后端将来把条目一起带回来），则优先用，避免重复请求。
  */
 import type { HomeBlock, HomeBlockItem } from '~/utils/homeBlocks'
+import { articleExternalLink } from '~/utils/menu'
 
 const pickImage = (item: any) => item?.image ?? item?.imageUrl ?? ''
 
@@ -81,18 +82,38 @@ export const useHomeBlockItems = (block: HomeBlock) =>
         for (const id of ids) {
           cats.push(...(await api.getCategoryItems(id)))
         }
-        return cats
+        const picked = cats
           .sort((a, b) => Number(a.sort ?? 0) - Number(b.sort ?? 0))
           .slice(0, limit)
-          .map((c) =>
-            normalize({
+
+        // 单页类别（templateType=2）：先查它绑定的文章，文章带外链就直接跳外链，
+        // 否则进单页 /page/{id}；列表类别（templateType=1）进 /list/{id}。
+        return await Promise.all(
+          picked.map(async (c) => {
+            const templateType = Number(c.templateType ?? 1)
+            let link = `/list/${c.id}`
+            let external = false
+            if (templateType === 2) {
+              const article = await api.getMenuArticle(c.id, 2).catch(() => null)
+              const href = articleExternalLink(article as any)
+              if (href) {
+                link = href
+                external = true
+              } else {
+                link = `/page/${c.id}`
+              }
+            }
+            return normalize({
               id: c.id,
               categoryId: c.parentId ?? ids[0] ?? 0,
               title: c.name,
               cover: c.cover,
-              link: `/list/${c.id}`,
-            }),
-          )
+              templateType,
+              external,
+              link,
+            })
+          }),
+        )
       }
 
       // 7) 栏目文章

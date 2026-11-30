@@ -279,7 +279,14 @@ export const useApi = () => {
 
     /** 栏目的直接子类别（首页「专题专栏」等版块用，点进去是列表页） */
     async getCategoryItems(id: number | string): Promise<
-      Array<{ id: number; name: string; cover: string; sort: number; parentId: number }>
+      Array<{
+        id: number
+        name: string
+        cover: string
+        sort: number
+        parentId: number
+        templateType: number
+      }>
     > {
       const res = await $fetch<any>(url(`/category/category/items/${id}`))
       return pickRows(res).map((r: any) => ({
@@ -288,6 +295,7 @@ export const useApi = () => {
         cover: resolveAsset(r.cover ?? r.image ?? '', fileBase),
         sort: Number(r.sort ?? 0),
         parentId: Number(r.parentId ?? 0),
+        templateType: Number(r.templateType ?? 1),
       }))
     },
 

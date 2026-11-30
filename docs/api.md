@@ -461,6 +461,17 @@ PUT /admin/home/layout
 
 `entry_grid` 还可带 `promoImage / promoLink` 渲染底部公益图。
 
+**类别条目的跳转规则（`target=children` / `service_entries` 通用）**
+
+取子类别接口返回的 `templateType` 决定落地页，避免写死 id：
+
+| templateType | 落地页 |
+| --- | --- |
+| 1（列表） | `/list/{categoryId}` |
+| 2（单页） | 先取该栏目绑定文章 `GET /article/article/menu/{id}?templateType=2`；文章 `link` 是 http(s) 外链就**新窗口跳外链**，没有外链则 `/page/{categoryId}` |
+
+接口没返回 `templateType` 时一律按 1（列表）处理；`items/{id}` 建议把 `templateType` 一起返回。
+
 **`service_entries`（网上办事）特殊约定**：配成 `sourceType=category`（如 `{"categoryIds":[15],"includeChildren":true}`）时，按接口返回的**子类别顺序**渲染前 4 行（名称取类别名、点击进 `/list/{id}`），最后一行“我要报名（救护员培训）”固定写死；`limitCount` 控制类别行数。不配类别（老 `static` 配置或接口无数据）时回落到静态 5 项。
 
 `target` 只有 `category` 用得到：缺省/`articles` = 栏目下文章，`children` = 直接子类别（不递归）。取到的类别条目字段为 `{id, title(=name), cover, link=/list/{id}}`，`publishAt / summary` 为空，所以只适合不显示日期的版式（如 `image_strip`）。

@@ -241,7 +241,8 @@ function composePortalHome() {
   const blocks = [...homeBlocks]
     .filter((b) => Number(b.isVisible) !== 0)
     .sort((a, b) => a.rowNo - b.rowNo || a.colStart - b.colStart)
-    .map((b) => ({ ...b, items: blockItems(b) }))
+    // 与真实后端保持一致：只下发布局配置，不带 items，由各版块组件自取数
+    .map(({ items, ...rest }) => rest)
   return { code: 200, msg: '操作成功', data: { blocks } }
 }
 
@@ -488,7 +489,7 @@ export function handleMock(
         cover: c.cover ?? '',
         sort: Number(c.sort ?? 0),
         children: [],
-        templateType: 1,
+        templateType: Number(c.templateType ?? 1),
       }))
     return { code: 200, msg: '操作成功', data: rows }
   }

@@ -22,6 +22,10 @@ export interface HomeBlockItem {
   resourceId?: number | null
   openType?: number
   sort?: number
+  /** 类别条目：1=列表页，2=单页（直接展示一篇文章） */
+  templateType?: number
+  /** link 是否为站外链接（新窗口打开） */
+  external?: boolean
 }
 
 export interface HomeBlockConfig {

@@ -5,6 +5,7 @@
         v-for="item in entries"
         :key="item.name"
         :title="item.name"
+        :data-href="item.link"
         @click="goEntry(item)"
       >
         <i :class="item.icon" />
@@ -48,9 +49,10 @@ const entries = computed(() => {
   const dynamic = items.value.map((item, index) => ({
     name: item.title,
     sub: '',
+    // 列表类别 → /list/{id}；单页类别 → /page/{id}；单页文章带外链 → 外链（均由取数层算好）
     link: item.link || `/list/${item.id}`,
     icon: SERVICE_ICONS[index % SERVICE_ICONS.length],
-    external: false,
+    external: !!item.external,
   }))
   return [...dynamic, SIGNUP]
 })
