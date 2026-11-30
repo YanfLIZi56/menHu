@@ -491,7 +491,8 @@
 }
 
 .hb-links ul li a {
-  color: #2d2d2d;
+  color: #666;
+  font-size: 13px;
 }
 
 .hb-links ul li a:hover {
