@@ -498,3 +498,8 @@
 .hb-links ul li a:hover {
   color: #f00;
 }
+/* 封面兜底（未配图 / 加载失败）：显示 LOGO，等比完整不拉伸 */
+img.hb-fallback {
+  object-fit: contain !important;
+  background: #fff;
+}

@@ -9,9 +9,11 @@
       :title="item.title"
     >
       <img
-        :src="item.cover || '/images/theme/nopic.gif'"
+        :src="item.cover || FALLBACK_COVER"
         class="yinying"
+        :class="{ 'hb-fallback': !item.cover }"
         :alt="item.title"
+        @error="onCoverError"
       />
     </NuxtLink>
     <div v-if="!items.length" class="hb-empty">暂无内容</div>
@@ -21,6 +23,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { HomeBlock, HomeBlockItem } from '~/utils/homeBlocks'
+import { FALLBACK_COVER, onCoverError } from '~/utils/cover'
 
 /** 专题专栏：一排图片（老站是 6 张横向广告位） */
 const props = defineProps<{ block: HomeBlock }>()

@@ -8,8 +8,10 @@
     >
       <div class="hb-news-lead-img">
         <img
-          :src="lead.cover || '/images/theme/nopic.gif'"
+          :src="lead.cover || FALLBACK_COVER"
+          :class="{ 'hb-fallback': !lead.cover }"
           :alt="lead.title"
+          @error="onCoverError"
         />
       </div>
       <div class="hb-news-lead-text">
@@ -35,6 +37,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { HomeBlock, HomeBlockItem } from '~/utils/homeBlocks'
+import { FALLBACK_COVER, onCoverError } from '~/utils/cover'
 
 /** 新闻资讯：首条图文 + 其余标题列表 */
 const props = defineProps<{ block: HomeBlock }>()

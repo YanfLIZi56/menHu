@@ -3,8 +3,10 @@
     <div class="hb-cover-left">
       <NuxtLink v-if="first" :to="`/article/${first.id}`" :title="first.title">
         <img
-          :src="first.cover || '/images/theme/nopic.gif'"
+          :src="first.cover || FALLBACK_COVER"
+          :class="{ 'hb-fallback': !first.cover }"
           :alt="first.title"
+          @error="onCoverError"
         />
       </NuxtLink>
     </div>
@@ -21,6 +23,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { FALLBACK_COVER, onCoverError } from '~/utils/cover'
 import type { HomeBlock } from '~/utils/homeBlocks'
 
 /** 应急救护：左侧大图 + 右侧标题列表（首条即左图，其余全部列出） */
