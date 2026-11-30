@@ -461,6 +461,8 @@ PUT /admin/home/layout
 
 `entry_grid` 还可带 `promoImage / promoLink` 渲染底部公益图。
 
+**`entry_chips`（红会事业）**：配 `sourceType=category` + `target:"children"`（如 `{"categoryIds":[13],"includeChildren":false,"target":"children"}`）时，按该栏目子类别顺序渲染 6 个小卡片，名称=类别名、点击进 `/list/{id}`；`limitCount` 控制条数；没配或接口无数据时回落静态 6 项（`/list/425` 等）。`moreLink` 一般指向父栏目 `/list/13`。
+
 **类别条目的跳转规则（`target=children` / `service_entries` 通用）**
 
 取子类别接口返回的 `templateType` 决定落地页，避免写死 id：

@@ -92,7 +92,7 @@ function subtreeIds(rootId: number): number[] {
 }
 
 /** 门户导航根栏目顺序（与老站 8 项导航一致，后台可按需调整） */
-const MENU_ROOTS = [413, 412, 411, 410, 414, 415, 416]
+const MENU_ROOTS = [413, 412, 13, 410, 414, 415, 416]
 
 /** 单页栏目：导航直接进入一篇文章；其余按列表页展示 */
 const SINGLE_PAGES = new Set([446, 444, 445, 416, 432, 433])
@@ -106,6 +106,7 @@ const templateTypeOf = (id: number) => (SINGLE_PAGES.has(id) ? 2 : 1)
 function buildMenuNode(cat: any, depth = 0): any {
   const seen = new Set<number>()
   const children = db.categories
+    .filter((c) => c.visible !== false)
     .filter((c) => Number(c.parentId) === Number(cat.id))
     .filter((c) => {
       const id = Number(c.id)

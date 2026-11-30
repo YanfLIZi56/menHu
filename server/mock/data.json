@@ -114,7 +114,7 @@
       "parentId": 0,
       "name": "红会事业",
       "sort": 2,
-      "visible": true,
+      "visible": false,
       "templateType": 1
     },
     {
@@ -183,7 +183,7 @@
     },
     {
       "id": 424,
-      "parentId": 421,
+      "parentId": 13,
       "name": "人道救助",
       "sort": 11,
       "visible": true,
@@ -191,7 +191,7 @@
     },
     {
       "id": 425,
-      "parentId": 421,
+      "parentId": 13,
       "name": "应急救援",
       "sort": 12,
       "visible": true,
@@ -199,7 +199,7 @@
     },
     {
       "id": 426,
-      "parentId": 421,
+      "parentId": 13,
       "name": "应急救护",
       "sort": 13,
       "visible": true,
@@ -207,7 +207,7 @@
     },
     {
       "id": 427,
-      "parentId": 421,
+      "parentId": 13,
       "name": "无偿献血",
       "sort": 14,
       "visible": true,
@@ -215,7 +215,7 @@
     },
     {
       "id": 428,
-      "parentId": 421,
+      "parentId": 13,
       "name": "造血干细胞捐献",
       "sort": 15,
       "visible": true,
@@ -223,7 +223,7 @@
     },
     {
       "id": 429,
-      "parentId": 421,
+      "parentId": 13,
       "name": "遗体和人体器官捐献",
       "sort": 16,
       "visible": true,
@@ -231,26 +231,26 @@
     },
     {
       "id": 453,
-      "parentId": 411,
+      "parentId": 13,
       "name": "红十字志愿服务与青少年工作",
       "sort": 17,
-      "visible": true,
+      "visible": false,
       "templateType": 1
     },
     {
       "id": 423,
-      "parentId": 411,
+      "parentId": 13,
       "name": "红十字青少年",
       "sort": 18,
-      "visible": true,
+      "visible": false,
       "templateType": 1
     },
     {
       "id": 454,
-      "parentId": 411,
+      "parentId": 13,
       "name": "红十字会员",
       "sort": 19,
-      "visible": true,
+      "visible": false,
       "templateType": 1
     },
     {
@@ -375,10 +375,10 @@
     },
     {
       "id": 421,
-      "parentId": 411,
+      "parentId": 0,
       "name": "三救三献",
       "sort": 35,
-      "visible": true,
+      "visible": false,
       "templateType": 1
     },
     {
@@ -391,10 +391,10 @@
     },
     {
       "id": 453,
-      "parentId": 422,
+      "parentId": 13,
       "name": "红十字志愿服务与青少年工作",
       "sort": 37,
-      "visible": true,
+      "visible": false,
       "templateType": 1
     },
     {
@@ -493,6 +493,14 @@
       "sort": 4,
       "visible": false,
       "cover": "",
+      "templateType": 1
+    },
+    {
+      "id": 13,
+      "parentId": 0,
+      "name": "红会事业",
+      "sort": 3,
+      "visible": true,
       "templateType": 1
     }
   ],
