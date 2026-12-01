@@ -495,6 +495,27 @@ export function handleMock(
     return { code: 200, msg: '操作成功', data: rows }
   }
 
+  // 按 id 批量取栏目（首页入口宫格按配置的 categoryId 补名称/模板类型）
+  if (clean === 'category/category/batch' && method === 'GET') {
+    const ids = String(query.ids ?? '')
+      .split(',')
+      .map((v) => Number(v.trim()))
+      .filter((v) => v > 0)
+    const rows = ids
+      .map((id) => db.categories.find((c) => Number(c.id) === id))
+      .filter(Boolean)
+      .map((c: any) => ({
+        id: Number(c.id),
+        parentId: Number(c.parentId ?? 0),
+        name: c.name,
+        cover: c.cover ?? '',
+        sort: Number(c.sort ?? 0),
+        templateType: Number(c.templateType ?? 1),
+        link: '',
+      }))
+    return { code: 200, msg: '操作成功', data: rows }
+  }
+
   if (clean === 'category/category/list' && method === 'GET') {
     const parentId = query.parentId !== undefined ? Number(query.parentId) : undefined
     const rows =

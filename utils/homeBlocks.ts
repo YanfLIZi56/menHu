@@ -24,6 +24,8 @@ export interface HomeBlockItem {
   sort?: number
   /** 类别条目：1=列表页，2=单页（直接展示一篇文章） */
   templateType?: number
+  /** 入口宫格用：iconfont 类名（icon-xxx），后台配置直接传 */
+  icon?: string
   /** link 是否为站外链接（新窗口打开） */
   external?: boolean
 }
@@ -39,7 +41,8 @@ export interface HomeBlockConfig {
   /** category 源取什么：articles=栏目文章（默认）、children=直接子类别（点进列表页） */
   target?: 'articles' | 'children'
   articleIds?: number[]
-  items?: HomeBlockItem[]
+  /** entry_grid：(categoryId, icon)；custom：完整条目 */
+  items?: Array<Partial<HomeBlockItem> & { categoryId?: number; icon?: string }>
 }
 
 export interface HomeBlock {
@@ -97,9 +100,17 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
     blockType: 'content',
     title: '信息公开',
     styleKey: 'entry_grid',
-    sourceType: 'static',
+    sourceType: 'category',
     sourceConfig: {
-      entriesKey: 'infoPublic',
+      // 每个入口 = 一个叶子栏目：列表栏目进 /list，单页栏目进 /page
+      items: [
+        { categoryId: 436, icon: 'icon-xiangmu' }, // 通知公告
+        { categoryId: 460, icon: 'icon-HRrenshirenshiguanli' }, // 志愿服务队
+        { categoryId: 437, icon: 'icon-chanpin1' }, // 预决算公开
+        { categoryId: 444, icon: 'icon-renyuanbaoming' }, // 领导机构（单页）
+        { categoryId: 445, icon: 'icon-biangeng-daiquan' }, // 内设机构（单页）
+        { categoryId: 416, icon: 'icon-gongkai' }, // 联系我们（单页）
+      ],
       promoImage: '/images/theme/small-banner.gif',
       promoLink: '/article/1319',
     },

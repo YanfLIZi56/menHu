@@ -299,6 +299,35 @@ export const useApi = () => {
       }))
     },
 
+    /**
+     * 批量取栏目信息（首页入口型版块按配置的 categoryId 取名称/模板类型）
+     * GET /category/category/batch?ids=436,460,437
+     */
+    async getCategoriesBatch(ids: Array<number | string>): Promise<
+      Array<{
+        id: number
+        name: string
+        parentId: number
+        templateType: number
+        cover: string
+        link: string
+      }>
+    > {
+      const list = ids.map((i) => Number(i)).filter((i) => i > 0)
+      if (!list.length) return []
+      const res = await $fetch<any>(url('/category/category/batch'), {
+        query: { ids: list.join(',') },
+      })
+      return pickRows(res).map((r: any) => ({
+        id: Number(r.id),
+        name: r.name ?? r.label ?? '',
+        parentId: Number(r.parentId ?? 0),
+        templateType: Number(r.templateType ?? 1),
+        cover: resolveAsset(r.cover ?? '', fileBase),
+        link: r.link ?? '',
+      }))
+    },
+
     /** 栏目树（扁平返回，前端按 parentId 组树） */
     async getCategories(): Promise<Category[]> {
       const res = await $fetch<any>(url('/category/category/list'))

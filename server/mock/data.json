@@ -155,7 +155,7 @@
       "name": "联系我们",
       "sort": 7,
       "visible": true,
-      "templateType": 1
+      "templateType": 2
     },
     {
       "id": 417,
@@ -307,7 +307,7 @@
       "name": "领导机构",
       "sort": 26,
       "visible": true,
-      "templateType": 1
+      "templateType": 2
     },
     {
       "id": 445,
@@ -315,7 +315,7 @@
       "name": "内设机构",
       "sort": 27,
       "visible": true,
-      "templateType": 1
+      "templateType": 2
     },
     {
       "id": 432,

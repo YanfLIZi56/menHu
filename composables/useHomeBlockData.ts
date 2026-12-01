@@ -30,6 +30,8 @@ const normalize = (item: any): HomeBlockItem => ({
   resourceId: item?.resourceId ?? null,
   openType: Number(item?.openType ?? 0),
   sort: Number(item?.sort ?? 0),
+  templateType: item?.templateType,
+  icon: item?.icon ?? '',
 })
 
 export const useHomeBlockItems = (block: HomeBlock) =>
@@ -114,6 +116,43 @@ export const useHomeBlockItems = (block: HomeBlock) =>
             })
           }),
         )
+      }
+
+      // 6.5) 入口宫格（信息公开）：配置了 categoryIds 时按 id 顺序取类别名/模板类型
+      //      每个入口就是后台选的一个叶子栏目，点进去按 templateType 走列表/单页
+      if (block.styleKey === 'entry_grid' && block.sourceType === 'category') {
+        // 后台存的是 items:[{categoryId, icon}]，顺序即渲染顺序；只配 categoryIds 也兼容
+        const pairs: Array<{ categoryId: number; icon?: string }> = Array.isArray(cfg.items)
+          ? cfg.items
+              .map((it: any) => ({
+                categoryId: Number(it?.categoryId ?? it?.id ?? 0),
+                icon: it?.icon ?? '',
+              }))
+              .filter((it) => it.categoryId > 0)
+          : (Array.isArray(cfg.categoryIds) ? cfg.categoryIds : []).map((id: number) => ({
+              categoryId: Number(id),
+            }))
+        const ids = pairs.map((p) => p.categoryId)
+        if (!ids.length) return []
+        const rows = await api.getCategoriesBatch(ids).catch(() => [])
+        const byId = new Map(rows.map((r) => [r.id, r]))
+        return pairs
+          .map((pair) => ({ pair, cat: byId.get(pair.categoryId) }))
+          .filter((x) => x.cat)
+          .map(({ pair, cat: c }) => {
+            const templateType = Number(c.templateType ?? 1)
+            // 单页栏目：绑定文章带外链时跳外链，否则 /page/{id}
+            const link = templateType === 2 ? `/page/${c.id}` : `/list/${c.id}`
+            return normalize({
+              id: c.id,
+              categoryId: c.parentId ?? 0,
+              title: c.name,
+              cover: c.cover,
+              templateType,
+              icon: pair.icon,
+              link,
+            })
+          })
       }
 
       // 7) 栏目文章

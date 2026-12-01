@@ -189,6 +189,29 @@
 
 栏目 id 建议沿用老站编号（412 新闻资讯、411 红会事业、415 公告公示…），这样历史外链与 SEO 权重可直接平移。
 
+#### 2.0 按 id 批量取栏目（首页入口宫格用）
+
+`GET /category/category/batch?ids=436,460,444`
+
+首页 `entry_grid` 的入口由后台自由勾选叶子栏目，前端拿到 `categoryId` 列表后一次补齐名称与模板类型，避免逐条请求。
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| ids | string | 是 | 逗号分隔的栏目 id，如 `436,460,444` |
+
+**响应 data 字段**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| id | long | 栏目 id |
+| parentId | long | 父栏目 id |
+| name | string | 栏目名称 |
+| templateType | int | `1` 列表页 / `2` 单页 |
+| cover | string | 封面（可空） |
+| link | string | 预留，栏目级外链（前端暂不使用） |
+
+返回顺序不要求与入参一致（前端按配置顺序重排）；不存在的 id 直接不返回，前端跳过该项。
+
 #### 2.1 列表页左侧分组（替代菜单树推导）
 
 `GET /category/category/ListPage/{id}`
@@ -457,6 +480,14 @@ PUT /admin/home/layout
 // article：手工指定文章 id
 { "articleIds": [2252, 2243] }
 
+// category + entry_grid：自由挑叶子栏目做入口（每个入口配一个 iconfont 类名）
+// 顺序 = 渲染顺序；名称与 templateType 由 /category/category/batch 补齐
+{ "items": [
+    { "categoryId": 436, "icon": "icon-xiangmu" },
+    { "categoryId": 444, "icon": "icon-renyuanbaoming" }
+  ],
+  "promoImage": "/images/theme/small-banner.gif", "promoLink": "/article/1319" }
+
 // custom：后台直接维护条目
 { "items": [{ "id": 1, "title": "…", "link": "/article/2250", "cover": "" }] }
 
@@ -466,7 +497,14 @@ PUT /admin/home/layout
 // banner：null
 ```
 
-`entry_grid` 还可带 `promoImage / promoLink` 渲染底部公益图。
+**`entry_grid`（信息公开）**：配 `sourceType=category` + `sourceConfig.items:[{categoryId, icon}]`，每个条目就是后台选的一个**叶子栏目**，前端用 `GET /category/category/batch?ids=436,444,…` 一次补齐 `name / templateType`，然后：
+
+- `templateType=1`（列表栏目）→ `/list/{id}`；
+- `templateType=2`（单页栏目）→ `/page/{id}`（`/page` 页面对绑定文章带外链的会自行 302 到外链）；
+- `icon` 直接写 iconfont 类名（`icon-xiangmu`，带不带 `iconfont ` 前缀都行），空则用默认 `icon-gongkai`；
+- 个数不写死，`ul` 两列自动换行；`limitCount` 不参与裁剪（配置几项渲染几项）。
+
+没配 `items`（或接口无数据）时回落老站静态 6 项。`promoImage / promoLink` 仍用于底部公益图，不配则不显示。
 
 **`entry_chips`（红会事业）**：配 `sourceType=category` + `target:"children"`（如 `{"categoryIds":[13],"includeChildren":false,"target":"children"}`）时，按该栏目子类别顺序渲染 6 个小卡片，名称=类别名、点击进 `/list/{id}`；`limitCount` 控制条数；没配或接口无数据时回落静态 6 项（`/list/425` 等）。`moreLink` 一般指向父栏目 `/list/13`。
 
