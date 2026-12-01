@@ -64,26 +64,22 @@
         <img src="/images/theme/empty.gif" alt="暂无数据" style="width: 100%; max-width: 620px" />
       </div>
 
-      <div v-if="total > pageSize" class="pager">
-        <button :disabled="pageNum <= 1" @click="goPage(pageNum - 1)">上一页</button>
-        <button
-          v-for="p in pageList"
-          :key="p"
-          :class="{ active: p === pageNum }"
-          @click="goPage(p)"
-        >
-          {{ p }}
-        </button>
-        <button :disabled="pageNum >= pageCount" @click="goPage(pageNum + 1)">下一页</button>
-        <span class="pager-total">共 {{ total }} 条</span>
-      </div>
+      <!-- 老站：只要有数据就显示分页（哪怕只有 1 条），空数据时整块不显示 -->
+      <SitePager
+        v-if="rows.length"
+        :total="total"
+        :page-num="pageNum"
+        :page-size="pageSize"
+        @change="goPage"
+        @size-change="changeSize"
+      />
     </div>
     <div class="clearfix" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import type { MenuNode } from '~/composables/useApi'
 import { contactInfo } from '~/utils/site'
 import { articleTarget, flattenMenu, findMenuNode } from '~/utils/menu'
@@ -96,7 +92,15 @@ const route = useRoute()
 const api = useApi()
 
 const categoryId = computed(() => Number(route.params.id) || 412)
-const pageSize = 15
+
+/** 每页条数：老站列表页 limit=25，可切 10/20/30/40/50 */
+const pageSize = ref(25)
+/** 当前页码：进入时取 ?page=（并兼容老站外链的 #!page=） */
+const initialPage = (() => {
+  const q = Number(route.query.page)
+  return Number.isFinite(q) && q > 0 ? q : 1
+})()
+const pageNum = ref(initialPage)
 
 /**
  * 列表页左侧分组：走专用接口 /category/category/ListPage/{id}。
@@ -121,30 +125,19 @@ const currentNode = computed(() => findMenuNode(menuTreeData.value ?? [], catego
 const templateType = 1
 
 const { data: listData } = await useAsyncData(
-  () => `list-${categoryId.value}`,
+  () => `list-${categoryId.value}-${pageNum.value}-${pageSize.value}`,
   () =>
     api.getArticles({
       categoryId: categoryId.value,
       templateType,
-      pageNum: 1,
-      pageSize,
+      pageNum: pageNum.value,
+      pageSize: pageSize.value,
     }),
-  { watch: [categoryId] },
+  { watch: [categoryId, pageNum, pageSize] },
 )
 
-const rows = ref<any[]>([])
-const total = ref(0)
-const pageNum = ref(1)
-
-watch(
-  listData,
-  (value) => {
-    rows.value = value?.rows ?? []
-    total.value = value?.total ?? 0
-    pageNum.value = 1
-  },
-  { immediate: true },
-)
+const rows = computed(() => listData.value?.rows ?? [])
+const total = computed(() => listData.value?.total ?? 0)
 
 /** 列表行跳转：文章带外链（非视频）时优先外链，新窗口打开 */
 const rowLink = (item: any) => articleTarget(item).href || `/article/${item.id}`
@@ -190,32 +183,40 @@ const sideCategories = computed(() => {
   return children.length ? children : [group]
 })
 
-const pageCount = computed(() => Math.max(1, Math.ceil(total.value / pageSize)))
+const goPage = (page: number) => {
+  pageNum.value = page
+  // 页码同步到地址栏（可分享、刷新保留位置），老站 hash #!page= 也照写一份便于外链一致
+  navigateTo({ query: { ...route.query, page: String(page) } }, { replace: true })
+  if (import.meta.client) window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 
-const pageList = computed(() => {
-  const count = pageCount.value
-  const current = pageNum.value
-  const span = 2
-  const start = Math.max(1, Math.min(current - span, count - 2 * span - 1))
-  const end = Math.min(count, start + 2 * span + 1)
-  const list: number[] = []
-  for (let i = start; i <= end; i += 1) list.push(i)
-  return list
+const changeSize = (size: number) => {
+  pageSize.value = size
+  pageNum.value = 1
+  navigateTo({ query: { ...route.query, page: '1' } }, { replace: true })
+}
+
+/** 切换栏目回到第 1 页（老站是整页跳转，页码不继承） */
+watch(categoryId, () => {
+  pageNum.value = 1
+  pageSize.value = 25
 })
 
-const goPage = async (page: number) => {
-  if (page < 1 || page > pageCount.value || page === pageNum.value) return
-  const res = await api.getArticles({
-    categoryId: categoryId.value,
-    templateType,
-    pageNum: page,
-    pageSize,
-  })
-  rows.value = res.rows
-  total.value = res.total
-  pageNum.value = page
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
+/** 浏览器前进/后退时按地址栏的 page 同步 */
+watch(
+  () => route.query.page,
+  (v) => {
+    const n = Number(v)
+    if (n > 0 && n !== pageNum.value) pageNum.value = n
+  },
+)
+
+/** 兼容老站外链 #!page=3：SSR 读不到 hash，客户端挂载后补一次 */
+onMounted(() => {
+  const m = window.location.hash.match(/page=(\d+)/)
+  const hashPage = m ? Number(m[1]) : 0
+  if (hashPage > 0 && hashPage !== pageNum.value) goPage(hashPage)
+})
 
 useSeoMeta({
   title: () => `${currentName.value} - 汕头市红十字会`,

@@ -28,7 +28,7 @@ NUXT_PUBLIC_FILE_BASE=http://127.0.0.1:8080    # 可选：上传图片域名，�
 | 路由 | 说明 | 老站对应 |
 | --- | --- | --- |
 | `/` | 首页（轮播、网上办事、信息公开、新闻资讯、专题、红会事业、志愿服务、捐赠公示、友情链接） | `/h5/index.html` |
-| `/list/[categoryId]` | 栏目列表（面包屑、左侧栏目导航、分页）；导航 `templateType=1` | `/h5/newList.html?cxsortid=` |
+| `/list/[categoryId]` | 栏目列表（面包屑、左侧栏目导航、layui 分页 25 条/页，`?page=N` 可分享）；导航 `templateType=1` | `/h5/newList.html?cxsortid=` |
 | `/page/[categoryId]` | 单页栏目（栏目直接显示一篇文章）；导航 `templateType=2` | `/h5/newInfo.html?cxid=` |
 | `/article/[id]` | 文章详情（列表点进，含视频播放） | `/h5/newInfo.html?cxid=` |
 | `/guestbook` | 救护员培训在线报名 | `/h5/guestBook.html` |
