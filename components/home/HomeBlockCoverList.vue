@@ -2,17 +2,16 @@
   <div class="hb-cover-list">
     <div class="hb-cover-left">
       <NuxtLink v-if="first" :to="`/article/${first.id}`" :title="first.title">
-        <img
-          :src="first.cover || FALLBACK_COVER"
-          :class="{ 'hb-fallback': !first.cover }"
-          :alt="first.title"
-          @error="onCoverError"
-        />
+        <img :src="first.cover || FALLBACK_COVER" :class="{ 'hb-fallback': !first.cover }" :alt="first.title"
+          @error="onCoverError" />
       </NuxtLink>
     </div>
     <ul class="hb-cover-right">
       <li v-for="item in items" :key="item.id">
-        <NuxtLink :to="`/article/${item.id}`" :title="item.title">
+        <a v-if="isExternal(item)" :href="item.link" target="_blank" rel="noopener" :title="item.title">
+          {{ item.title }}
+        </a>
+        <NuxtLink v-else :to="`/article/${item.id}`" :title="item.title">
           <i class="layui-icon layui-icon-right" style="font-size: 11px; color: #ccc" />
           {{ item.title }}
         </NuxtLink>
@@ -31,4 +30,5 @@ const props = defineProps<{ block: HomeBlock }>()
 
 const items = computed(() => props.block.items ?? [])
 const first = computed(() => items.value[0])
+const isExternal = (item: HomeBlockItem) => Boolean(item.link && /^https?:/.test(item.link))
 </script>

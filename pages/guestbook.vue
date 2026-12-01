@@ -64,6 +64,7 @@ import { reactive, ref } from 'vue'
  * 提交接口：POST /leaveMessage/leaveMessage
  */
 const api = useApi()
+const router = useRouter()
 
 const form = reactive({
   name: '',
@@ -122,7 +123,7 @@ const submit = async () => {
 }
 
 const goBack = () => {
-  if (import.meta.client) window.history.back()
+  router.back()
 }
 
 useSeoMeta({

@@ -21,7 +21,7 @@
                 <img src="/images/demo/qr-wechat.jpg" alt="微信公众号" /><br />公众号
               </td>
               <td width="9%" align="center" valign="middle">
-                <NuxtLink to="/article/1319">
+                <NuxtLink to="/article/32" target="_blank" rel="noopener">
                   <img src="/images/demo/qr-donate.jpg" alt="扫码捐款" />
                 </NuxtLink>
                 <br />扫码捐款

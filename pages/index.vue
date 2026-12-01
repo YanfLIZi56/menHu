@@ -35,4 +35,8 @@ useSeoMeta({
   ogTitle: '汕头市红十字会 官方网站',
   ogDescription: '人道 博爱 奉献 —— 汕头市红十字会官方网站',
 })
+
+definePageMeta({
+  keepalive: true
+})
 </script>
