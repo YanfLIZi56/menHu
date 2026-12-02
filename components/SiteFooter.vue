@@ -1,7 +1,11 @@
 <template>
   <footer>
     <div class="foots mt">
-      <div class="banQuan w1200">
+      <!-- 后台配置了「底部版权信息」（home_block → styleKey=footer_copyright）时，
+           直接渲染该栏目绑定文章的正文；行/列配置对该版式无意义，前端忽略 -->
+      <div v-if="copyrightHtml" class="banQuan w1200" v-html="copyrightHtml" />
+
+      <div v-else class="banQuan w1200">
         <table>
           <tbody>
             <tr>
@@ -42,10 +46,44 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+import { DEFAULT_HOME_BLOCKS, type HomeBlock } from '~/utils/homeBlocks'
+
 /**
  * 站点页脚：红底版权信息 + 公众号/捐款二维码。
- * 文案取自老站 cxid=1328「底部版权信息」，后续若需后台维护，
- * 可新增 system/config 接口替换这里的静态内容。
- * 回到顶部按钮已独立为 BackToTop 组件（纯 CSS 实现，不依赖图片）。
+ *
+ * 内容可配置：home_block 放一条 styleKey=footer_copyright、sourceType=category 的记录，
+ * sourceConfig.categoryIds[0] 指向「底部版权信息」栏目；本组件请求
+ * GET /article/article/info/{categoryId} 取该栏目绑定的文章，正文 HTML 直接渲染。
+ * 该版式不参与栅格，rowNo/colStart 等字段忽略。
+ *
+ * 没配或接口无数据时回落老站硬编码文案，保证页脚不空白。
+ * 布局接口与首页共用 'portal-home' 这个 useAsyncData key，SSR 下不会重复请求。
  */
+const api = useApi()
+
+const { data: homePage } = await useAsyncData('portal-home', () => api.getHomePage(), {
+  default: () => ({ blocks: [] as HomeBlock[] }),
+})
+
+const footerBlock = computed<HomeBlock | undefined>(() => {
+  const remote = homePage.value?.blocks ?? []
+  const list = remote.length ? remote : DEFAULT_HOME_BLOCKS
+  return list.find(
+    (b) => b.styleKey === 'footer_copyright' && Number(b.isVisible ?? 1) === 1,
+  )
+})
+
+const categoryId = computed(() => Number(footerBlock.value?.sourceConfig?.categoryIds?.[0] ?? 0))
+
+const { data: copyrightArticle } = await useAsyncData(
+  'footer-copyright',
+  () =>
+    categoryId.value
+      ? api.getCategoryArticle(categoryId.value).catch(() => null)
+      : Promise.resolve(null),
+  { watch: [categoryId] },
+)
+
+const copyrightHtml = computed(() => String(copyrightArticle.value?.content || '').trim())
 </script>

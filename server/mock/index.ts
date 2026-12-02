@@ -540,6 +540,22 @@ export function handleMock(
     return ok(rows.slice(start, start + pageSize).map(toListItem), total)
   }
 
+  // 按栏目 id 取该栏目绑定的文章（底部版权信息等单篇内容版块）
+  const byCategory = clean.match(/^article\/article\/info\/(\d+)$/)
+  if (byCategory && method === 'GET') {
+    const cid = Number(byCategory[1])
+    const article = db.articles.find((a) => Number(a.categoryId) === cid)
+    if (!article) {
+      return { code: 404, msg: '该栏目暂无内容' }
+    }
+    const category = db.categories.find((c) => Number(c.id) === cid)
+    return {
+      code: 200,
+      msg: '查询成功',
+      data: { ...article, categoryName: category?.name ?? '' },
+    }
+  }
+
   // ---------------- 文章详情 ----------------
   const detail = clean.match(/^article\/article\/(\d+)$/)
   if (detail && method === 'GET') {
