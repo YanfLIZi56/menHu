@@ -103,8 +103,6 @@
 
 `GET /article/article/menu/{categoryId}?templateType=2`
 
-按栏目 id 直接取绑定文章（页脚版权等单篇内容版块用）：`GET /article/article/info/{categoryId}`，返回单个文章对象（字段同文章详情）。后端未实现该接口时前端自动退回 `menu/{categoryId}?templateType=2`。
-
 返回该栏目绑定的那一篇文章，`data` 结构与文章详情一致：`id/categoryId/title/content/mobileContent/cover/coverAlt/link/publishAt/isTop/sort`。
 前端用 `content` 渲染正文，`publishAt` 显示时间。
 
@@ -466,7 +464,6 @@ PUT /admin/home/layout
 | `card_list` | `HomeBlockCardList` | 志愿服务（图文卡片） |
 | `link_list` | `HomeBlockLinkList` | 通用文字链接行（无「友情链接：」前缀） |
 | `friend_links` | `HomeBlockFriendLinks` | 友情链接（绑定栏目 417，`link` 为外链时新窗口） |
-| `footer_copyright` | `SiteFooter`（layouts/default 固定位置） | 页脚版权信息（不占栅格，忽略行/列） |
 
 未知 `styleKey` 回落 `text_list`，新增样式只需加组件并登记映射。
 
@@ -497,9 +494,6 @@ PUT /admin/home/layout
 // static：入口型版块，entriesKey ∈ service / infoPublic / redCross
 { "entriesKey": "service" }
 
-// footer_copyright：底部版权信息，categoryIds 只取第一个，取其绑定文章的正文
-{ "categoryIds": [1328], "includeChildren": false }
-
 // banner：null
 ```
 
@@ -513,13 +507,6 @@ PUT /admin/home/layout
 没配 `items`（或接口无数据）时回落老站静态 6 项。`promoImage / promoLink` 仍用于底部公益图，不配则不显示。
 
 **`entry_chips`（红会事业）**：配 `sourceType=category` + `target:"children"`（如 `{"categoryIds":[13],"includeChildren":false,"target":"children"}`）时，按该栏目子类别顺序渲染 6 个小卡片，名称=类别名、点击进 `/list/{id}`；`limitCount` 控制条数；没配或接口无数据时回落静态 6 项（`/list/425` 等）。`moreLink` 一般指向父栏目 `/list/13`。
-
-**`footer_copyright`（页脚版权信息）**：`home_block` 里加一条 `styleKey=footer_copyright`、`blockType=content`、`sourceType=category` 的记录，`sourceConfig.categoryIds:[1328]` 指向「底部版权信息」栏目。前端（`components/SiteFooter.vue`）请求 `GET /article/article/info/{categoryId}` 拿该栏目绑定的文章，把 `content` 作为页脚 HTML 直接渲染，样式沿用老站 `.banQuan`。
-
-- 该版式**不参与 12 栅格**：`rowNo/rowSpan/colStart/colSpan` 只满足表结构，前端忽略，首页栅格渲染时直接跳过这条记录（避免撑出空行）。
-- 不渲染标题栏，也没有「更多」。
-- 没配、栏目无文章或接口报错时，回落到老站硬编码的版权文案，页脚不会空白。
-- 页脚在每个页面都要渲染，布局接口与首页共用 `portal-home` 这一个 `useAsyncData` key，SSR 下不会重复请求。
 
 **「更多」按钮的例外**：`entry_grid`（信息公开）、`entry_chips`（红会事业）、`image_strip`（专题专栏）老站就没有「更多」，前端对这三个版式**强制不显示**（标题也不做链接），即使后台配了 `moreLink` 也不会出现；其余版式按 `moreLink` 渲染。
 

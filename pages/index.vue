@@ -25,10 +25,7 @@ const { data } = await useAsyncData('portal-home', () => api.getHomePage(), {
 const blocks = computed(() => {
   const remote = data.value?.blocks ?? []
   const list = remote.length ? remote : DEFAULT_HOME_BLOCKS
-  return sortHomeBlocks(list)
-    .filter((b) => Number(b.isVisible) === 1)
-    // 页脚版权不占栅格，由 layouts/default.vue 的 SiteFooter 单独渲染
-    .filter((b) => b.styleKey !== 'footer_copyright')
+  return sortHomeBlocks(list).filter((b) => Number(b.isVisible) === 1)
 })
 
 useSeoMeta({

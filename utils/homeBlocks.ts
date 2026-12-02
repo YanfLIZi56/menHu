@@ -243,22 +243,6 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
     colSpan: 12,
     isVisible: 1,
   },
-  {
-    // 页脚版权：不在页面上占栅格，行/列字段仅为满足表结构，前端直接忽略
-    blockKey: 'footer',
-    blockType: 'content',
-    title: '底部版权信息',
-    styleKey: 'footer_copyright',
-    sourceType: 'category',
-    sourceConfig: { categoryIds: [1328], includeChildren: false },
-    limitCount: 1,
-    moreLink: '',
-    rowNo: 7,
-    rowSpan: 1,
-    colStart: 1,
-    colSpan: 12,
-    isVisible: 1,
-  },
 ]
 
 /** styleKey → 组件名（components/home/*.vue），未知样式回落 text_list */
@@ -274,7 +258,6 @@ export const HOME_STYLE_COMPONENTS: Record<string, string> = {
   card_list: 'HomeBlockCardList',
   link_list: 'HomeBlockLinkList',
   friend_links: 'HomeBlockFriendLinks',
-  footer_copyright: 'SiteFooter',
 }
 
 export function styleComponentOf(styleKey: string): string {
@@ -283,8 +266,6 @@ export function styleComponentOf(styleKey: string): string {
 
 /** 12 栅格定位：把 row/col/span 转成 CSS grid 的行列占位 */
 export function homeBlockGridStyle(block: HomeBlock) {
-  // 页脚版权不参与栅格：行/列配置无意义，返回空样式避免撑出空行
-  if (block.styleKey === 'footer_copyright') return {}
   const rowSpan = Math.max(1, Number(block.rowSpan ?? 1))
   return {
     gridRow: `${block.rowNo} / span ${rowSpan}`,

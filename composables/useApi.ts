@@ -375,25 +375,6 @@ export const useApi = () => {
       return toArticle(pickData(res), fileBase)
     },
 
-    /**
-     * 按栏目 id 直接取该栏目绑定的文章对象（底部版权信息等「单篇内容」版块用）
-     * GET /article/article/info/{categoryId}
-     * 后端若尚未提供该接口，自动退回单页栏目接口 /article/article/menu/{id}?templateType=2
-     */
-    async getCategoryArticle(categoryId: number | string): Promise<Article> {
-      try {
-        const res = await $fetch<any>(url(`/article/article/info/${categoryId}`))
-        const data = pickData(res)
-        if (data && (data.id || data.content)) return toArticle(data, fileBase)
-      } catch {
-        // 接口未实现 / 该栏目没绑文章 → 走下面的兼容分支
-      }
-      const res = await $fetch<any>(url(`/article/article/menu/${categoryId}`), {
-        query: { templateType: 2 },
-      })
-      return toArticle(pickData(res), fileBase)
-    },
-
     /** 救护员培训报名 / 留言（后端 05e4021 起改为 /leaveMessage/leaveMessage） */
     async submitGuestbook(payload: {
       name: string
