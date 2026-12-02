@@ -29,6 +29,10 @@ export default defineNuxtConfig({
     '~/assets/css/home-blocks.css', // 首页 12 栅格与各版块样式
   ],
 
+  routeRules: {
+    '/file/**': { proxy: 'http://127.0.0.1:8080/**' }
+  },
+
   runtimeConfig: {
     // 后端真实网关地址，只在服务端使用（Nitro 代理，天然规避浏览器跨域）
     // 例如 http://127.0.0.1:8080/prod-api
