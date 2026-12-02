@@ -305,10 +305,11 @@ export function handleMock(
 
   // ---------------- 轮播图（门户） ----------------
   if (clean === 'system/banner/portalList' && method === 'GET') {
-    const list = db.banners
+    const limit = Number(query?.limit ?? 0)
+    const all = db.banners
       .filter((b) => b.status !== 0)
       .sort((a, b) => Number(a.sort ?? 0) - Number(b.sort ?? 0))
-      .map(toPortalBanner)
+    const list = (limit > 0 ? all.slice(0, limit) : all).map(toPortalBanner)
     return { code: 200, msg: '操作成功', data: list }
   }
 

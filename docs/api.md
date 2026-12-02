@@ -133,9 +133,13 @@
 
 ### 1. 轮播图列表（门户）
 
-`GET /system/banner/portalList`
+`GET /system/banner/portalList?limit={n}`
 
-无参数。响应为 `{code,msg,data:[...]}`（注意这里是 `data` 数组，不是 `rows`）：
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| limit | int | 可选。服务端限量，只返回前 `limit` 条；不传则返回全部（前端已按版块 `limitCount` 传入） |
+
+响应为 `{code,msg,data:[...]}`（注意这里是 `data` 数组，不是 `rows`）：
 
 ```json
 {
@@ -545,7 +549,7 @@ PUT /admin/home/layout
 | 1 | 文章详情（按 id） | **已提供**：`GET /article/article/menu/info/{id}`，`data` 与 `menu/{categoryId}` 一致 |
 | 2 | 列表分页 | **已确认可用**：`pageNum/pageSize` 由前端传入 |
 | 3 | 外链 | 栏目不做外链；单页栏目文章 `link` 为 http(s) 时优先跳转（视频除外），前端已实现 302 / 新窗口 |
-| 4 | 轮播图 | 已提供 `GET /system/banner/portalList`（`data` 数组，字段见第三节），前端已切换 |
+| 4 | 轮播图 | 已提供 `GET /system/banner/portalList?limit=`（`data` 数组，字段见第三节），前端已切换并按版块 `limitCount` 限量 |
 | 5 | 父栏目聚合 | 前端按 `categoryId` 递归聚合子栏目文章（412 含 418/419…） |
 | 6 | 友情链接 | 复用文章列表的 `link` 字段，不单独建接口 |
 | 7 | 留言 / 报名 | 保持现有契约，接口就绪后 `NUXT_MOCK=false` 即切换 |

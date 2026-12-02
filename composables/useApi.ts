@@ -7,7 +7,7 @@
  *   单页栏目内容 GET  /article/article/menu/{categoryId}?templateType=
  *   文章详情     GET  /article/article/menu/info/{id}
  *   首页版块     GET  /portal/home（骨架 + 条目一次返回，由 home_block 表驱动）
- *   轮播图       GET  /system/banner/list
+ *   轮播图       GET  /system/banner/portalList?limit=
  *   留言报名     POST /guestbook/guestbook/add
  *
  * 前端统一请求 /api/**，由 Nitro（server/api/[...path].ts）转发到真实后端，
@@ -234,9 +234,13 @@ export const useApi = () => {
   const url = (path: string) => `${prefix}${path.startsWith('/') ? '' : '/'}${path}`
 
   return {
-    /** 首页轮播图（保留给旧代码 / 单页使用，首页已并入 /portal/home） */
-    async getBanners(): Promise<Banner[]> {
-      const res = await $fetch<any>(url('/system/banner/portalList'))
+    /**
+     * 首页轮播图（保留给旧代码 / 单页使用，首页已并入 /portal/home）
+     * @param limit 后台已支持服务端限量，传了就只返回前 limit 条
+     */
+    async getBanners(limit?: number): Promise<Banner[]> {
+      const qs = Number(limit) > 0 ? `?limit=${Number(limit)}` : ''
+      const res = await $fetch<any>(url(`/system/banner/portalList${qs}`))
       return pickRows(res)
         .map((r: any) => toBanner(r, fileBase))
         .sort((a, b) => a.sort - b.sort)
