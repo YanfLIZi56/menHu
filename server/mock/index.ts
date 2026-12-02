@@ -174,11 +174,11 @@ function blockItems(block: HomeBlock) {
   const cfg: any = block.sourceConfig ?? {}
 
   if (block.blockType === 'banner' || block.sourceType === 'banner') {
-    return db.banners
+    const limit = Number(block.limitCount || 0)
+    const rows = db.banners
       .filter((b) => b.status !== 0)
       .sort((a, b) => Number(a.sort ?? 0) - Number(b.sort ?? 0))
-      .slice(0, Number(block.limitCount || 9))
-      .map(toPortalBanner)
+    return (limit > 0 ? rows.slice(0, limit) : rows).map(toPortalBanner)
   }
 
   if (block.sourceType === 'article') {

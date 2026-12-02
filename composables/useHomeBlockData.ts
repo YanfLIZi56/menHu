@@ -46,13 +46,12 @@ export const useHomeBlockItems = (block: HomeBlock) =>
       const cfg: any = block.sourceConfig ?? {}
       const limit = Number(block.limitCount || 6)
 
-      // 2) 轮播（后端 portalList 已支持 ?limit=，由服务端限量，前端再兜底切一次）
+      // 2) 轮播（后端 portalList 已支持 ?limit=）
+      // limitCount 为 0 / 空 = 不限量，此时不传 limit，后端返回全部
       if (block.blockType === 'banner' || block.sourceType === 'banner') {
-        const bannerLimit = Number(block.limitCount || 9)
-        const rows = await api.getBanners(bannerLimit)
-        return rows
-          .slice(0, bannerLimit)
-          .map((b) => normalize({ ...b, image: b.image }))
+        const bannerLimit = Number(block.limitCount || 0)
+        const rows = await api.getBanners(bannerLimit > 0 ? bannerLimit : undefined)
+        return rows.map((b) => normalize({ ...b, image: b.image }))
       }
 
       // 3) 指定文章
