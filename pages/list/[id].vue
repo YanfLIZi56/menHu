@@ -22,7 +22,7 @@
 
       <div class="contactSide mt bgWhite">
         <div class="titles">联系我们</div>
-        <div class="wenzi" style="padding: 0 15px 15px; font-size: 12px; line-height: 28px">
+        <div class="wenzi" style="padding: 0 14px 15px; font-size: 12px; line-height: 28px">
           电话号码：{{ contactInfo.tel }} <br />
           传真号码：{{ contactInfo.fax }}<br />
           邮政编码：{{ contactInfo.zip }}<br />
@@ -36,20 +36,13 @@
     </div>
 
     <!-- 主内容 -->
-    <div
-      class="mainContent rights mt"
-      style="width: 76%; margin-left: 1%; background: #fff; min-height: 810px"
-    >
+    <div class="mainContent rights mt" style="width: 76%; margin-left: 1%; background: #fff; min-height: 810px">
       <div class="title2s">{{ currentName }}</div>
 
       <ul v-if="rows.length">
         <li v-for="item in rows" :key="item.id">
-          <NuxtLink
-            :to="rowLink(item)"
-            :target="isRowExternal(item) ? '_blank' : undefined"
-            :rel="isRowExternal(item) ? 'noopener' : undefined"
-            :title="item.title"
-          >
+          <NuxtLink :to="rowLink(item)" :target="isRowExternal(item) ? '_blank' : undefined"
+            :rel="isRowExternal(item) ? 'noopener' : undefined" :title="item.title">
             <span class="lefts title">
               <i class="layui-icon layui-icon-right" style="font-size: 13px; color: #ccc" />
               {{ item.title }}
@@ -65,14 +58,8 @@
       </div>
 
       <!-- 老站：只要有数据就显示分页（哪怕只有 1 条），空数据时整块不显示 -->
-      <SitePager
-        v-if="rows.length"
-        :total="total"
-        :page-num="pageNum"
-        :page-size="pageSize"
-        @change="goPage"
-        @size-change="changeSize"
-      />
+      <SitePager v-if="rows.length" :total="total" :page-num="pageNum" :page-size="pageSize" @change="goPage"
+        @size-change="changeSize" />
     </div>
     <div class="clearfix" />
   </div>
