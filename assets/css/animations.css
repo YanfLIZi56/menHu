@@ -1,0 +1,148 @@
+/* =========================================================================
+ * 首页动效样式（开屏 / 入场 / 滚动）
+ * 说明：这里只放「动画相关」的样式，不改老站既有版式；
+ *      开关见 nuxt.config.ts 的 runtimeConfig.public.anim。
+ * ========================================================================= */
+
+/* ------------------------------------------------------------------
+ * 阶段 1-2：开屏遮罩层（全屏、层级最高）
+ * ------------------------------------------------------------------ */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+
+.splash-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 粒子拼出红十字后，在 logo 正下方淡入的站名 */
+.splash-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, 0);
+  opacity: 0;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.splash-title h1 {
+  margin: 0;
+  font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong",
+    "Simsun", serif;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  /* 微弱红光外发光，稳重不刺眼 */
+  text-shadow: 0 0 12px rgba(176, 31, 36, 0.55), 0 0 30px rgba(176, 31, 36, 0.32),
+    0 0 56px rgba(176, 31, 36, 0.16);
+}
+
+.splash-skip {
+  position: absolute;
+  right: 26px;
+  bottom: 22px;
+  padding: 6px 15px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.42);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.splash-skip:hover {
+  color: #ffffff;
+  border-color: rgba(176, 31, 36, 0.85);
+  box-shadow: 0 0 14px rgba(176, 31, 36, 0.4);
+}
+
+/* 开屏期间锁滚动，避免用户提前滚到下面的内容 */
+body.anim-locked {
+  overflow: hidden;
+}
+
+/* 未启用开屏、但启用了入场时：首帧先把目标元素藏起来，
+   等 GSAP 设好初始状态并接管后再撤掉这个类，避免「先完整显示再重播一遍」的闪烁。
+   注意这是 HTML 级 class，JS 一定会在入场开始 / 兜底时移除。 */
+html.anim-prehide .site-header,
+html.anim-prehide .home-grid > .hb,
+html.anim-prehide .foots,
+html.anim-prehide footer {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------------
+ * 阶段 4：卡片 hover —— 上浮 + 边框红光流动
+ * JS 会给版块里的 li / a 挂上 .anim-card
+ * ------------------------------------------------------------------ */
+.anim-card {
+  position: relative;
+  transition: transform 0.38s cubic-bezier(0.22, 0.68, 0.3, 1),
+    box-shadow 0.38s ease;
+}
+
+.anim-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+}
+
+/* 用 mask 画一圈 1px 的渐变描边，再让渐变横向流动，形成「红光流动」 */
+.anim-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    115deg,
+    rgba(176, 31, 36, 0) 18%,
+    rgba(176, 31, 36, 0.9) 50%,
+    rgba(176, 31, 36, 0) 82%
+  );
+  background-size: 220% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.anim-card:hover::after {
+  opacity: 1;
+  animation: animBorderFlow 2.2s linear infinite;
+}
+
+@keyframes animBorderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* 滚动淡入前的初始态（JS 会覆盖，写在这里是为了减少闪烁） */
+.anim-reveal {
+  will-change: transform, opacity;
+}
+
+/* 标题逐字：单个字符做成 inline-block 才能独立位移 */
+.anim-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}

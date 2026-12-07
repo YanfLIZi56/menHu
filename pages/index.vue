@@ -4,11 +4,15 @@
       <HomeBlock v-for="block in blocks" :key="block.blockKey" :block="block" />
     </div>
   </div>
+
+  <!-- 阶段 1-2：开屏遮罩（splash 开关关闭时不渲染） -->
+  <SplashScreen v-if="showSplash" @done="onSplashDone" />
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount, onActivated, onDeactivated } from 'vue'
 import { DEFAULT_HOME_BLOCKS, sortHomeBlocks, type HomeBlock } from '~/utils/homeBlocks'
+import SplashScreen from '~/components/splash/SplashScreen.vue'
 
 /**
  * 首页完全由后台「首页区块配置」驱动：
@@ -28,6 +32,51 @@ const blocks = computed(() => {
   return sortHomeBlocks(list).filter((b) => Number(b.isVisible) === 1)
 })
 
+/**
+ * 动效开关（nuxt.config.ts → runtimeConfig.public.anim）
+ *   splash   阶段 1-2 开屏遮罩
+ *   entrance 阶段 3 页面入场
+ *   scroll   阶段 4 滚动特效 + 全局平滑滚动
+ * 环境变量：NUXT_PUBLIC_ANIM_SPLASH / NUXT_PUBLIC_ANIM_ENTRANCE / NUXT_PUBLIC_ANIM_SCROLL
+ */
+const animFlags = ((useRuntimeConfig().public as any).anim || {}) as {
+  splash?: boolean
+  entrance?: boolean
+  scroll?: boolean
+}
+
+const showSplash = ref(animFlags.splash !== false)
+
+// 关掉开屏但保留入场时，首帧先隐藏目标元素，避免「闪一下再重播」
+const prehide = ref(!animFlags.splash && animFlags.entrance !== false ? 'anim-prehide' : '')
+useHead({ htmlAttrs: { class: prehide } })
+
+const { playEntrance, dispose, resume } = useHomeAnimations({
+  entrance: animFlags.entrance !== false,
+  scroll: animFlags.scroll !== false,
+})
+
+/** 开屏结束：收起遮罩，接着播「阶段 3 页面入场」 */
+function onSplashDone() {
+  showSplash.value = false
+  playEntrance()
+}
+
+onMounted(() => {
+  // 未启用开屏时，直接播页面入场
+  if (!showSplash.value) playEntrance()
+  // 兜底：无论动画是否起来，1.5s 后必须让内容可见
+  setTimeout(() => {
+    prehide.value = ''
+  }, 1500)
+})
+
+// keepalive：离开首页时清理 ScrollTrigger，回来时只重建滚动特效
+onDeactivated(() => dispose())
+onActivated(() => resume())
+
+onBeforeUnmount(() => dispose())
+
 useSeoMeta({
   title: '汕头市红十字会 官方网站 www.stredcross.org.cn',
   description:
@@ -37,6 +86,6 @@ useSeoMeta({
 })
 
 definePageMeta({
-  keepalive: true
+  keepalive: true,
 })
 </script>

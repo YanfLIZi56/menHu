@@ -27,6 +27,7 @@ export default defineNuxtConfig({
     '~/assets/css/legacy.css', // 从老站 style.css 原样搬过来，保持像素级一致
     '~/assets/css/site.css', // Nuxt 侧补充与覆盖
     '~/assets/css/home-blocks.css', // 首页 12 栅格与各版块样式
+    '~/assets/css/animations.css', // 首页动效（开屏 / 入场 / 滚动 / 卡片 hover）
   ],
 
   routeRules: {
@@ -45,6 +46,19 @@ export default defineNuxtConfig({
       // 后端上传图片域名前缀；为空时保持接口返回的相对路径
       fileBase: fileBaseEnv,
       siteName: '汕头市红十字会 官方网站 www.stredcross.org.cn',
+      // 首页动效总开关：任意一项设 false（或环境变量 NUXT_PUBLIC_ANIM_XXX=false）即关闭
+      anim: {
+        // 一键总开关：NUXT_PUBLIC_ANIM_OFF=true 直接关掉整套动效
+        splash:
+          process.env.NUXT_PUBLIC_ANIM_OFF !== 'true' &&
+          process.env.NUXT_PUBLIC_ANIM_SPLASH !== 'false', // 阶段 1-2 开屏遮罩
+        entrance:
+          process.env.NUXT_PUBLIC_ANIM_OFF !== 'true' &&
+          process.env.NUXT_PUBLIC_ANIM_ENTRANCE !== 'false', // 阶段 3 页面入场
+        scroll:
+          process.env.NUXT_PUBLIC_ANIM_OFF !== 'true' &&
+          process.env.NUXT_PUBLIC_ANIM_SCROLL !== 'false', // 阶段 4 滚动特效 + 平滑滚动
+      },
     },
   },
 
