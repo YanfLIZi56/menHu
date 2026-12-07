@@ -34,41 +34,31 @@ const blocks = computed(() => {
 
 /**
  * 动效开关（nuxt.config.ts → runtimeConfig.public.anim）
- *   splash   阶段 1-2 开屏遮罩
- *   entrance 阶段 3 页面入场
- *   scroll   阶段 4 滚动特效 + 全局平滑滚动
- * 环境变量：NUXT_PUBLIC_ANIM_SPLASH / NUXT_PUBLIC_ANIM_ENTRANCE / NUXT_PUBLIC_ANIM_SCROLL
+ *   splash 阶段 1-2 开屏遮罩
+ *   scroll 阶段 4 滚动特效 + 全局平滑滚动
+ * （阶段 3「页面入场」已按需求移除，开屏结束后直接露出原页面）
+ * 环境变量：NUXT_PUBLIC_ANIM_SPLASH / NUXT_PUBLIC_ANIM_SCROLL
  */
 const animFlags = ((useRuntimeConfig().public as any).anim || {}) as {
   splash?: boolean
-  entrance?: boolean
   scroll?: boolean
 }
 
 const showSplash = ref(animFlags.splash !== false)
 
-// 关掉开屏但保留入场时，首帧先隐藏目标元素，避免「闪一下再重播」
-const prehide = ref(!animFlags.splash && animFlags.entrance !== false ? 'anim-prehide' : '')
-useHead({ htmlAttrs: { class: prehide } })
-
-const { playEntrance, dispose, resume } = useHomeAnimations({
-  entrance: animFlags.entrance !== false,
+const { reveal, dispose, resume } = useHomeAnimations({
   scroll: animFlags.scroll !== false,
 })
 
-/** 开屏结束：收起遮罩，接着播「阶段 3 页面入场」 */
+/** 开屏结束：收起遮罩，直接露出原页面（无入场动画） */
 function onSplashDone() {
   showSplash.value = false
-  playEntrance()
+  reveal()
 }
 
 onMounted(() => {
-  // 未启用开屏时，直接播页面入场
-  if (!showSplash.value) playEntrance()
-  // 兜底：无论动画是否起来，1.5s 后必须让内容可见
-  setTimeout(() => {
-    prehide.value = ''
-  }, 1500)
+  // 未启用开屏时直接露出页面
+  if (!showSplash.value) reveal()
 })
 
 // keepalive：离开首页时清理 ScrollTrigger，回来时只重建滚动特效

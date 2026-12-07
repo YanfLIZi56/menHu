@@ -1,19 +1,17 @@
 import { ref } from 'vue'
 
 /**
- * 首页动效编排（阶段 3 页面入场 + 阶段 4 滚动特效）
+ * 首页动效编排（只剩阶段 4 滚动特效；阶段 3「页面入场」已按需求移除）
  *
  * 用法（pages/index.vue）：
- *   const { playEntrance, setupScroll, dispose } = useHomeAnimations({ entrance, scroll })
- *   开屏结束（或未启用开屏）后调用 playEntrance()
+ *   const { reveal, dispose, resume } = useHomeAnimations({ scroll })
+ *   开屏结束（或未启用开屏）后调用 reveal()：直接露出页面 + 挂滚动特效
  *
  * 设计原则：
- * - 只挂通用选择器（.site-header / .home-grid > .hb / .foots / .hb .titles ...），
+ * - 只挂通用选择器（.home-grid > .hb / .hb .titles ...），
  *   业务内容后续替换都不用改这里，等于一套「动画钩子」
- * - 首屏元素交给入场动画，首屏之外才挂 ScrollTrigger，避免同一条内容被两套动画抢
  */
 export interface HomeAnimOptions {
-  entrance?: boolean
   scroll?: boolean
 }
 
@@ -35,30 +33,13 @@ const PARALLAX_SELECTORS = [
   '.hb-strip img',
 ]
 
-/**
- * 阶段 3「整页入场」参数：整页从小变大 + 轻微摔落，统一在这里调
- * 想更克制：减小 fromScale 的落差 / overshootY；想更快：缩短各个 duration
- */
-const ENTRANCE = {
-  target: '.page-wrap', // 整页外层容器（头部 + 内容 + 页脚 + 回到顶部都在里面）
-  fromScale: 0.86, // 起始缩放（建议 0.82 ~ 0.88）
-  fromY: -58, // 起始纵向偏移，负值=在落点上方（建议 -40 ~ -70）
-  origin: '50% 0%', // 以「顶部居中」为原点：放大时像整页从上方压下来
-  fadeDuration: 0.38, // 透明度快速补齐
-  growDuration: 0.62, // 前半段：快速放大到 1、落到 0
-  overshootY: 7, // 后半段：轻微越过落点（px，务必克制）
-  overshootDuration: 0.16, // 越过落点
-  settleDuration: 0.24, // 回弹落定（整段约 1.02s）
-}
-
 export function useHomeAnimations(options: HomeAnimOptions = {}) {
-  const entranceEnabled = options.entrance !== false
   const scrollEnabled = options.scroll !== false
 
-  /** 入场动画是否播完（滚动特效据此挂载） */
+  /** 页面是否已经露出（滚动特效据此挂载） */
   const entranceDone = ref(false)
 
-  let played = false
+  let revealed = false
   let gsap: any = null
   let ScrollTrigger: any = null
   let triggers: any[] = []
@@ -75,12 +56,6 @@ export function useHomeAnimations(options: HomeAnimOptions = {}) {
   /** 兜底：任何情况下内容都必须可见，绝不能让页面停在 opacity:0 */
   function revealAll() {
     document.documentElement.classList.remove('anim-prehide')
-    const wrap = document.querySelector<HTMLElement>(ENTRANCE.target)
-    if (wrap) {
-      wrap.style.transform = ''
-      wrap.style.opacity = ''
-      wrap.style.transformOrigin = ''
-    }
     document
       .querySelectorAll<HTMLElement>('.site-header, .home-grid > .hb, .foots, footer')
       .forEach((el) => {
@@ -97,77 +72,18 @@ export function useHomeAnimations(options: HomeAnimOptions = {}) {
   }
 
   /* ============================================================
-   * 阶段 3：整页入场（整页从小变大 + 轻微摔落）
-   * 只动最外层 .page-wrap 一个 transform，不碰任何版块内部，
-   * 结束后 clearProps 把临时 transform / opacity 全部清掉，
-   * 保证 fixed 回到顶部等元素恢复原定位，滚动和交互不受影响。
+   * 页面露出（不再做任何入场动画）
+   * 开屏遮罩消失后直接露出原页面，然后挂滚动特效。
+   * 这样页面从头到尾都是原始尺寸/位置，fixed 元素与滚动行为
+   * 不需要任何临时 transform 的清理，也不会有一丝布局变化。
    * ============================================================ */
-  function playEntrance() {
-    if (played) return
-    if (!ensureLibs()) {
-      revealAll()
-      entranceDone.value = true
-      return
-    }
-    played = true
-
-    const wrap = document.querySelector<HTMLElement>(ENTRANCE.target)
-
-    // 关闭入场动画：直接恢复原样
-    if (!entranceEnabled || !wrap) {
-      clearInline(wrap)
-      document.documentElement.classList.remove('anim-prehide')
-      entranceDone.value = true
-      setupScroll()
-      return
-    }
-
-    // 初始状态：整体缩小 + 位于落点上方 + 透明
-    gsap.set(wrap, {
-      scale: ENTRANCE.fromScale,
-      y: ENTRANCE.fromY,
-      opacity: 0,
-      transformOrigin: ENTRANCE.origin,
-      willChange: 'transform, opacity',
-    })
-
-    // 初始状态已由 GSAP 接管，撤掉 SSR 阶段的「预隐藏」类
-    document.documentElement.classList.remove('anim-prehide')
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        // 关键：清掉临时 transform，避免整页长期处于「变换容器」状态
-        // （留着 translate(0) 也会让内部 position:fixed 元素的行为发生改变）
-        gsap.set(wrap, { clearProps: 'transform,transformOrigin,opacity,willChange' })
-        entranceDone.value = true
-        setupScroll()
-      },
-    })
-
-    // 3.1 前半段：快速放大到 1，同时落回原位（power2.out 前快后慢）
-    tl.to(wrap, { opacity: 1, duration: ENTRANCE.fadeDuration, ease: 'power1.out' }, 0)
-    tl.to(
-      wrap,
-      {
-        scale: 1,
-        y: 0,
-        duration: ENTRANCE.growDuration,
-        ease: 'power2.out',
-      },
-      0
-    )
-
-    // 3.2 后半段：轻微越过落点一点，再收回（摔落感，幅度克制）
-    tl.to(wrap, {
-      y: ENTRANCE.overshootY,
-      duration: ENTRANCE.overshootDuration,
-      ease: 'power1.in',
-    })
-    tl.to(wrap, {
-      y: 0,
-      duration: ENTRANCE.settleDuration,
-      ease: 'power2.out',
-    })
+  function reveal() {
+    if (revealed) return
+    revealed = true
+    revealAll()
+    clearInline(document.querySelector<HTMLElement>('.page-wrap'))
+    entranceDone.value = true
+    setupScroll()
   }
 
   /* ============================================================
@@ -178,10 +94,10 @@ export function useHomeAnimations(options: HomeAnimOptions = {}) {
 
     const vh = window.innerHeight
 
-    // 4.1 区块进入视口：淡入 + 轻微上移（首屏已入场的跳过）
+    // 4.1 区块进入视口：淡入 + 轻微上移（首屏本来就可见，只处理首屏之外）
     document.querySelectorAll<HTMLElement>('.home-grid > .hb').forEach((el) => {
       const top = el.getBoundingClientRect().top
-      if (top < vh - 60) return // 首屏交给阶段 3
+      if (top < vh - 60) return // 首屏内容直接可见，不做淡入
       gsap.set(el, { opacity: 0, y: 48 })
       triggers.push(
         ScrollTrigger.create({
@@ -267,8 +183,8 @@ export function useHomeAnimations(options: HomeAnimOptions = {}) {
   }
 
   /**
-   * 离开首页（keepalive 场景）时清掉 ScrollTrigger 实例。
-   * 入场动画本身已播完，不需要回滚；只清理触发器避免内存泄漏与错位测量。
+   * 离开首页（keepalive 场景）时清掉 ScrollTrigger 实例，
+   * 避免内存泄漏与返回时的错位测量。
    */
   function dispose() {
     triggers.forEach((t) => t?.kill?.())
@@ -280,7 +196,7 @@ export function useHomeAnimations(options: HomeAnimOptions = {}) {
     }
   }
 
-  /** keepalive 页面重新激活：只重建滚动特效，不重播入场 */
+  /** keepalive 页面重新激活：重建滚动特效 */
   function resume() {
     if (!entranceDone.value) return
     dispose()
@@ -289,7 +205,7 @@ export function useHomeAnimations(options: HomeAnimOptions = {}) {
 
   return {
     entranceDone,
-    playEntrance,
+    reveal,
     setupScroll,
     dispose,
     resume,

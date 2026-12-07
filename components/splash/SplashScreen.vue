@@ -234,7 +234,8 @@ function buildParticles() {
     colors[i3 + 2] = PALETTE[ci][2]
 
     // 尺寸：光点要「看得出是一颗一颗」——主体 3~5px，外圈更细
-    sizes[i] = isRing ? rand(2.6, 4.0) : rand(3.4, 5.0)
+    // 粒子尺寸：主体 4.8~6.8px、外圈 3.6~5.2px（比上一版整体放大约 40%）
+    sizes[i] = isRing ? rand(3.6, 5.2) : rand(4.8, 6.8)
     alphas[i] = (isRing ? 0.4 : 0.62) * ringAlpha * rand(0.8, 1)
 
     // 起点：视口外侧一圈，半径大于对角线，保证从「四面八方外侧」进来
@@ -375,15 +376,12 @@ function buildTimeline() {
   // 3) 4.3 → 6.3s：停留 2 秒（红十字 + 站名）
   tl.to({}, { duration: 2 }, 4.3)
 
-  // 4) 6.3 → 8.2s：粒子优雅四散（先慢后快，不爆炸）
-  tl.to(state, { disperse: 1, duration: 1.9, ease: 'power2.in' }, 6.3)
-
-  // 5) 6.3 → 7.1s：站名同时退场，避免压在下面的页面内容上形成重影
-  tl.to(title, { opacity: 0, duration: 0.8, ease: 'power1.in' }, 6.3)
-
-  // 6) 7.2 → 8.7s：粒子淡出 + 全屏遮罩平滑淡出，露出首页
-  tl.to(state, { fade: 0, duration: 1.5, ease: 'power1.inOut' }, 7.2)
-  tl.to(root, { opacity: 0, duration: 1.3, ease: 'power1.inOut' }, 7.4)
+  // 4) 6.3 → 7.3s：打散粒子、进入首页，整段只给 1 秒
+  //    粒子优雅四散（不是爆炸），同时淡出，遮罩一起平滑淡掉
+  tl.to(state, { disperse: 1, duration: 0.85, ease: 'power2.inOut' }, 6.3)
+  tl.to(title, { opacity: 0, duration: 0.5, ease: 'power1.in' }, 6.3)
+  tl.to(state, { fade: 0, duration: 0.9, ease: 'power2.in' }, 6.35)
+  tl.to(root, { opacity: 0, duration: 1, ease: 'power2.inOut' }, 6.3)
 }
 
 /** 收尾：无论正常播完还是点「跳过」，都走这里 */
