@@ -35,6 +35,22 @@ const PARALLAX_SELECTORS = [
   '.hb-strip img',
 ]
 
+/**
+ * 阶段 3「整页入场」参数：整页从小变大 + 轻微摔落，统一在这里调
+ * 想更克制：减小 fromScale 的落差 / overshootY；想更快：缩短各个 duration
+ */
+const ENTRANCE = {
+  target: '.page-wrap', // 整页外层容器（头部 + 内容 + 页脚 + 回到顶部都在里面）
+  fromScale: 0.86, // 起始缩放（建议 0.82 ~ 0.88）
+  fromY: -58, // 起始纵向偏移，负值=在落点上方（建议 -40 ~ -70）
+  origin: '50% 0%', // 以「顶部居中」为原点：放大时像整页从上方压下来
+  fadeDuration: 0.38, // 透明度快速补齐
+  growDuration: 0.62, // 前半段：快速放大到 1、落到 0
+  overshootY: 7, // 后半段：轻微越过落点（px，务必克制）
+  overshootDuration: 0.16, // 越过落点
+  settleDuration: 0.24, // 回弹落定（整段约 1.02s）
+}
+
 export function useHomeAnimations(options: HomeAnimOptions = {}) {
   const entranceEnabled = options.entrance !== false
   const scrollEnabled = options.scroll !== false
@@ -59,6 +75,12 @@ export function useHomeAnimations(options: HomeAnimOptions = {}) {
   /** 兜底：任何情况下内容都必须可见，绝不能让页面停在 opacity:0 */
   function revealAll() {
     document.documentElement.classList.remove('anim-prehide')
+    const wrap = document.querySelector<HTMLElement>(ENTRANCE.target)
+    if (wrap) {
+      wrap.style.transform = ''
+      wrap.style.opacity = ''
+      wrap.style.transformOrigin = ''
+    }
     document
       .querySelectorAll<HTMLElement>('.site-header, .home-grid > .hb, .foots, footer')
       .forEach((el) => {
@@ -71,11 +93,14 @@ export function useHomeAnimations(options: HomeAnimOptions = {}) {
     if (!el) return
     el.style.opacity = ''
     el.style.transform = ''
+    el.style.transformOrigin = ''
   }
 
   /* ============================================================
-   * 阶段 3：页面入场
-   * 头部自上而下、各版块左右交替聚拢、footer 自下而上，错峰 + 轻微回弹
+   * 阶段 3：整页入场（整页从小变大 + 轻微摔落）
+   * 只动最外层 .page-wrap 一个 transform，不碰任何版块内部，
+   * 结束后 clearProps 把临时 transform / opacity 全部清掉，
+   * 保证 fixed 回到顶部等元素恢复原定位，滚动和交互不受影响。
    * ============================================================ */
   function playEntrance() {
     if (played) return
@@ -86,66 +111,63 @@ export function useHomeAnimations(options: HomeAnimOptions = {}) {
     }
     played = true
 
-    const header = document.querySelector<HTMLElement>('.site-header')
-    const blocks = Array.from(document.querySelectorAll<HTMLElement>('.home-grid > .hb'))
-    const footer =
-      document.querySelector<HTMLElement>('.foots') ||
-      document.querySelector<HTMLElement>('footer')
+    const wrap = document.querySelector<HTMLElement>(ENTRANCE.target)
 
-    // 关闭入场动画：直接把这些元素恢复原样
-    if (!entranceEnabled) {
-      clearInline(header)
-      blocks.forEach(clearInline)
-      clearInline(footer)
+    // 关闭入场动画：直接恢复原样
+    if (!entranceEnabled || !wrap) {
+      clearInline(wrap)
       document.documentElement.classList.remove('anim-prehide')
       entranceDone.value = true
       setupScroll()
       return
     }
 
-    // 初始状态（只在这里设一次，后续都用 to，避免首帧闪烁）
-    if (header) gsap.set(header, { y: -36, opacity: 0 })
-    blocks.forEach((el, i) => {
-      const fromLeft = i % 2 === 0
-      gsap.set(el, {
-        y: 44,
-        x: fromLeft ? -38 : 38,
-        scale: 0.97,
-        opacity: 0,
-      })
+    // 初始状态：整体缩小 + 位于落点上方 + 透明
+    gsap.set(wrap, {
+      scale: ENTRANCE.fromScale,
+      y: ENTRANCE.fromY,
+      opacity: 0,
+      transformOrigin: ENTRANCE.origin,
+      willChange: 'transform, opacity',
     })
-    if (footer) gsap.set(footer, { y: 48, opacity: 0 })
 
-    // 初始状态已由 GSAP 接管，撤掉 SSR 阶段的「预隐藏」类，避免内容一直透明
+    // 初始状态已由 GSAP 接管，撤掉 SSR 阶段的「预隐藏」类
     document.documentElement.classList.remove('anim-prehide')
 
     const tl = gsap.timeline({
       onComplete: () => {
+        // 关键：清掉临时 transform，避免整页长期处于「变换容器」状态
+        // （留着 translate(0) 也会让内部 position:fixed 元素的行为发生改变）
+        gsap.set(wrap, { clearProps: 'transform,transformOrigin,opacity,willChange' })
         entranceDone.value = true
         setupScroll()
       },
     })
 
-    if (header) {
-      tl.to(header, { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out' }, 0)
-    }
-    // 版块错峰入场，back.out 带来一点点回弹，不夸张
+    // 3.1 前半段：快速放大到 1，同时落回原位（power2.out 前快后慢）
+    tl.to(wrap, { opacity: 1, duration: ENTRANCE.fadeDuration, ease: 'power1.out' }, 0)
     tl.to(
-      blocks,
+      wrap,
       {
-        x: 0,
-        y: 0,
         scale: 1,
-        opacity: 1,
-        duration: 1,
-        stagger: 0.11,
-        ease: 'back.out(1.35)',
+        y: 0,
+        duration: ENTRANCE.growDuration,
+        ease: 'power2.out',
       },
-      header ? 0.28 : 0
+      0
     )
-    if (footer) {
-      tl.to(footer, { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.35')
-    }
+
+    // 3.2 后半段：轻微越过落点一点，再收回（摔落感，幅度克制）
+    tl.to(wrap, {
+      y: ENTRANCE.overshootY,
+      duration: ENTRANCE.overshootDuration,
+      ease: 'power1.in',
+    })
+    tl.to(wrap, {
+      y: 0,
+      duration: ENTRANCE.settleDuration,
+      ease: 'power2.out',
+    })
   }
 
   /* ============================================================

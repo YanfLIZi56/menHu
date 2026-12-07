@@ -74,13 +74,10 @@ body.anim-locked {
   overflow: hidden;
 }
 
-/* 未启用开屏、但启用了入场时：首帧先把目标元素藏起来，
-   等 GSAP 设好初始状态并接管后再撤掉这个类，避免「先完整显示再重播一遍」的闪烁。
-   注意这是 HTML 级 class，JS 一定会在入场开始 / 兜底时移除。 */
-html.anim-prehide .site-header,
-html.anim-prehide .home-grid > .hb,
-html.anim-prehide .foots,
-html.anim-prehide footer {
+/* 未启用开屏、但启用了入场时：首帧先把整页藏起来，
+   等 GSAP 设好「缩小 + 上移 + 透明」的初始状态并接管后再撤掉这个类，
+   避免「先完整显示再重播一遍」的闪烁。 */
+html.anim-prehide .page-wrap {
   opacity: 0;
 }
 
