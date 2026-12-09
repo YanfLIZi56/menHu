@@ -1,6 +1,7 @@
 <template>
   <div class="hb-service-list">
-    <ul>
+    <div v-if="!entries.length" class="hb-empty">暂无内容</div>
+    <ul v-else>
       <li
         v-for="item in entries"
         :key="item.name"
@@ -19,15 +20,15 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { serviceEntries } from '~/utils/site'
 import type { HomeBlock, HomeBlockItem } from '~/utils/homeBlocks'
 
 /**
  * 网上办事：
  * - 后台把它配成 category（栏目 15 的子类别）时，按接口返回的子类别**顺序**渲染，
  *   名称就是类别名，点击进该栏目的列表页；不写死栏目 id，id 变了配置改一行即可。
- * - 最后一行「我要报名」固定写死（救护员培训报名页，不是栏目）。
- * - 没配子类别（老配置 static / 接口没数据）时回落到老的静态 5 项。
+ * - 最后一个「我要报名」是固定项（救护员培训报名页 /guestbook，不是栏目），
+ *   仅在拿到子类别时追加。
+ * - 接口没数据 / 没配子类别时整块显示「暂无内容」，不再回落到静态写死的入口。
  */
 const props = defineProps<{ block: HomeBlock }>()
 
@@ -39,13 +40,19 @@ const SERVICE_ICONS = [
   'iconfont icon-hear-half',
 ]
 
-/** 固定项：我要报名（救护员培训） */
-const SIGNUP = serviceEntries[4]
+/** 固定项：我要报名（救护员培训报名页） */
+const SIGNUP = {
+  name: '我要报名',
+  sub: '(救护员培训)',
+  link: '/guestbook',
+  icon: 'iconfont icon-dingdan2',
+  external: false,
+}
 
 const items = computed<HomeBlockItem[]>(() => props.block.items ?? [])
 
 const entries = computed(() => {
-  if (!items.value.length) return serviceEntries
+  if (!items.value.length) return []
   const dynamic = items.value.map((item, index) => ({
     name: item.title,
     sub: '',

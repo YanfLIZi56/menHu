@@ -101,17 +101,9 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
     title: '信息公开',
     styleKey: 'entry_grid',
     sourceType: 'category',
-    sourceConfig: {
-      // 每个入口 = 一个叶子栏目：列表栏目进 /list，单页栏目进 /page
-      items: [
-        { categoryId: 436, icon: 'icon-xiangmu' }, // 通知公告
-        { categoryId: 460, icon: 'icon-HRrenshirenshiguanli' }, // 志愿服务队
-        { categoryId: 437, icon: 'icon-chanpin1' }, // 预决算公开
-        { categoryId: 444, icon: 'icon-renyuanbaoming' }, // 领导机构（单页）
-        { categoryId: 445, icon: 'icon-biangeng-daiquan' }, // 内设机构（单页）
-        { categoryId: 416, icon: 'icon-gongkai' }, // 联系我们（单页）
-      ],
-    },
+    // 入口类别由后台 home_block 配置下发（sourceConfig.items: [{ categoryId, icon }]），
+    // 前端不再内置，接口没数据时版块显示「暂无内容」
+    sourceConfig: {},
     limitCount: 6,
     // 老站这栏没有「更多」（样式规则也会强制隐藏）
     moreLink: '',

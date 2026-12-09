@@ -24,6 +24,14 @@
   min-height: 330px;
 }
 
+/* 轮播位无数据时：保持老站 330px 高度并把「暂无内容」居中，避免版面塌陷 */
+.hb-banner-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 330px;
+}
+
 /* 轮播位：固定高度铺满，图片等比裁切（cover）而不是拉伸，底部不留白 */
 .hb-banner {
   height: 100%;

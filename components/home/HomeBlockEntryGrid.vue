@@ -1,6 +1,7 @@
 <template>
   <div class="hb-entry-grid">
-    <ul class="hb-entry-list">
+    <div v-if="!entries.length" class="hb-empty">暂无内容</div>
+    <ul v-else class="hb-entry-list">
       <li v-for="item in entries" :key="item.key">
         <NuxtLink :to="item.link" :title="item.name">
           <i :class="item.icon" />
@@ -20,7 +21,6 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { infoPublicEntries } from '~/utils/site'
 import type { HomeBlock } from '~/utils/homeBlocks'
 
 /**
@@ -28,7 +28,7 @@ import type { HomeBlock } from '~/utils/homeBlocks'
  * 后台配 sourceType=category + sourceConfig.items:[{categoryId, icon}]，
  * 每个入口是老站的一个叶子栏目，名称/模板类型由 /category/category/batch 补齐：
  *   templateType=1 → /list/{id}，templateType=2 → /page/{id}。
- * 没配 items（或接口无数据）时回落到老站静态 6 项。
+ * 没配 items（或接口无数据）时显示「暂无内容」，不再回落到静态写死的入口。
  */
 const props = defineProps<{ block: HomeBlock }>()
 
@@ -41,9 +41,6 @@ const iconClass = (raw?: string) => {
 
 const entries = computed(() => {
   const items = props.block.items ?? []
-  if (!items.length) {
-    return infoPublicEntries.map((item) => ({ ...item, key: item.name }))
-  }
   return items.map((item) => ({
     key: String(item.id || item.title),
     name: item.title,

@@ -1,5 +1,6 @@
 <template>
-  <HomeBanner :items="bannerItems" />
+  <div v-if="!bannerItems.length" class="hb-empty hb-banner-empty">暂无内容</div>
+  <HomeBanner v-else :items="bannerItems" />
 </template>
 
 <script setup lang="ts">
