@@ -134,10 +134,16 @@ function resolveAsset(path: string | undefined, fileBase: string): string {
   return `${fileBase.replace(/\/+$/, '')}/${p.replace(/^\/+/, '')}`
 }
 
-/** 正文里后台上传的图片也要补全域名，否则详情页 404 */
+/** 正文里后台上传的图片也要补全域名，否则详情页 404；Office 附件改走 /preview 在线预览 */
 function rewriteContent(html: string, fileBase: string): string {
-  if (!fileBase || !html) return html
-  return html.replace(/(src|href)="\/profile\//g, (_m, attr) => `${attr}="${fileBase}/profile/`)
+  if (!html) return html
+  const out = fileBase
+    ? html.replace(/(src|href)="\/profile\//g, (_m, attr) => `${attr}="${fileBase}/profile/`)
+    : html
+  return out.replace(
+    /href="([^"]+\.(?:xlsx?|csv|docx?|pptx?))"/gi,
+    (_m, url) => `href="/preview?file=${encodeURIComponent(url)}"`,
+  )
 }
 
 function toArticle(raw: any, fileBase = ''): Article {

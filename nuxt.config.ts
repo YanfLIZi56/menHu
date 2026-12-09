@@ -31,7 +31,7 @@ export default defineNuxtConfig({
   ],
 
   routeRules: {
-    '/file/**': { proxy: 'http://127.0.0.1:8080/**' }
+    '/profile/**': { proxy: 'http://127.0.0.1:8080/profile/**' }
   },
 
   runtimeConfig: {
