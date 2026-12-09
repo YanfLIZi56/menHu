@@ -4,7 +4,7 @@
 
 - 版式：原 `/h5/` 1200px 宽屏版，样式与老站像素级对齐（layui + 原 `style.css` + 原 iconfont）
 - 渲染：SSR（`ssr: true`），标题 / 描述 / 面包屑均服务端输出，满足政务站 SEO 收录
-- 数据：默认走内置 mock；配置环境变量即可切到若依网关，前端零改动
+- 数据：接口由 Nitro 转发到若依网关（`NUXT_API_BASE`），前端零改动；已移除内置 mock
 
 ## 快速开始
 
@@ -19,7 +19,6 @@ node .output/server/index.mjs
 
 ```bash
 NUXT_API_BASE=http://127.0.0.1:8080/prod-api   # 真实后端网关，仅服务端使用
-NUXT_MOCK=false                                # 关掉内置 mock
 NUXT_PUBLIC_FILE_BASE=http://127.0.0.1:8080    # 可选：上传图片域名，不填自动取网关的协议+域名
 ```
 
@@ -46,11 +45,9 @@ NUXT_PUBLIC_FILE_BASE=http://127.0.0.1:8080    # 可选：上传图片域名，�
 ├── pages/                # index / list/[id] / page/[categoryId] / article/[id] / guestbook
 ├── public/
 │   ├── images/theme/     # 头部底纹、Logo、标题底纹、回到顶部等原站素材
-│   ├── images/demo/      # mock 演示图（轮播、新闻、二维码、专题）
 │   └── fonts/            # 原站 iconfont 与 layui 字体
 ├── server/
-│   ├── api/[...path].ts  # /api/** 统一出口：mock 或转发到 NUXT_API_BASE
-│   └── mock/             # 与正式接口同路径的示例数据
+│   └── api/[...path].ts  # /api/** 统一出口：转发到 NUXT_API_BASE
 ├── utils/menu.ts         # 栏目 → 路由/外链解析（templateType=1 列表、2 单页）
 ├── utils/site.ts         # 首页静态入口、联系方式等静态配置
 ├── utils/homeBlocks.ts   # 首页 12 栅格默认布局（也是接口异常时的兜底）

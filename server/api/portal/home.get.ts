@@ -8,10 +8,9 @@
  *   - 单个版块接口慢/失败，只影响这一块，不会拖垮整页；
  *   - F12 里能直接看到每个版块各自的请求。
  *
- * 三种来源：
+ * 两种来源：
  *   1. 后端已实现 GET /system/blockSet/portal/home → 用它的配置（data 可能是数组，也可能是 { blocks }）
  *   2. 未实现 → 用 utils/homeBlocks.ts 的默认布局
- *   3. NUXT_MOCK=true → 内置 mock
  */
 import { DEFAULT_HOME_BLOCKS, type HomeBlock } from '../../../utils/homeBlocks'
 
@@ -54,15 +53,15 @@ const toBlock = (raw: any): HomeBlock => ({
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
 
-  // mock 模式：复用内置 mock（mock 内部有版块配置）
-  if (config.mock) {
-    const { handleMock } = await import('../../mock')
-    return handleMock('portal/home', 'GET', {}, null)
-  }
-
   const apiBase = String(config.apiBase || '').replace(/\/+$/, '')
+  // 没配网关（本地前端单独看页面）时直接给默认布局，不抛错，保证首页能渲染
   if (!apiBase) {
-    throw createError({ statusCode: 500, statusMessage: '未配置 NUXT_API_BASE，且 NUXT_MOCK 已关闭' })
+    return {
+      code: 200,
+      msg: '操作成功（未配置 NUXT_API_BASE，返回默认布局）',
+      data: { blocks: DEFAULT_HOME_BLOCKS },
+      source: 'fallback',
+    }
   }
 
   const get = async (path: string): Promise<any> => {

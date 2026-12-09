@@ -30,9 +30,6 @@
         </div>
       </div>
 
-      <div class="adSide mt">
-        <img src="/images/theme/side-ad.gif" alt="红十字公益广告" />
-      </div>
     </div>
 
     <!-- 主内容 -->
