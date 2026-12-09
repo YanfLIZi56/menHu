@@ -1,7 +1,7 @@
 /**
  * 首页区块配置（12 栅格）
  * 表结构：home_block（内容定义 + 摆位），接口：GET /portal/home、/admin/home/*
- * 这份常量既是 mock/后端的默认布局，也是接口异常时的前端兜底。
+ * 这份常量是后端版块配置接口未就绪时的默认布局，也是接口异常时的前端兜底。
  */
 
 export type BlockType = 'banner' | 'content'
@@ -111,8 +111,6 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
         { categoryId: 445, icon: 'icon-biangeng-daiquan' }, // 内设机构（单页）
         { categoryId: 416, icon: 'icon-gongkai' }, // 联系我们（单页）
       ],
-      promoImage: '/images/theme/small-banner.gif',
-      promoLink: '/article/1319',
     },
     limitCount: 6,
     // 老站这栏没有「更多」（样式规则也会强制隐藏）

@@ -11,7 +11,7 @@
  *   留言报名     POST /guestbook/guestbook/add
  *
  * 前端统一请求 /api/**，由 Nitro（server/api/[...path].ts）转发到真实后端，
- * 或在内置 mock 模式下返回示例数据。浏览器端不需要带 token。
+ * 浏览器端不需要带 token。
  */
 import type { HomeBlock } from '~/utils/homeBlocks'
 
@@ -124,7 +124,7 @@ function toMenuNode(raw: any, parentId = 0): MenuNode {
   }
 }
 
-/** 后端上传的相对路径（/profile/upload/...）补齐为可访问地址；mock 站内静态图保持原样 */
+/** 后端上传的相对路径（/profile/upload/...）补齐为可访问地址；站内静态图保持原样 */
 function resolveAsset(path: string | undefined, fileBase: string): string {
   const p = String(path ?? '').trim()
   if (!p) return ''

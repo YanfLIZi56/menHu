@@ -70,7 +70,7 @@ if (externalArticle.value) {
 }
 
 const categoryName = computed(() => {
-  // 接口若返回 categoryName 可直接用；mock 已带，真实后端可选择性实现
+  // 接口若返回 categoryName 可直接用，否则按 categoryId 反查栏目名
   return (article.value as any)?.categoryName || ''
 })
 

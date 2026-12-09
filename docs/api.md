@@ -83,7 +83,7 @@
       "id": 2252,
       "categoryId": 419,
       "title": "入库更简单！我市新增口腔黏膜拭子采样入库方式",
-      "cover": "/images/demo/news-1.jpg",
+      "cover": "/profile/upload/2026/10/12/news-1.jpg",
       "coverAlt": "",
       "link": "",
       "publishAt": "2026-11-16",
@@ -339,14 +339,11 @@
 ## 五、前端联调方式
 
 ```bash
-# 1) 默认：使用内置 mock（数据在 server/mock/data.json）
-npm run dev
-
-# 2) 接真实后端：关掉 mock，指向若依网关
-NUXT_MOCK=false NUXT_API_BASE=http://127.0.0.1:8080/prod-api npm run dev
+# 指向若依网关（门户服务端以 /api/** 转发，浏览器同源、不需要后端开 CORS）
+NUXT_API_BASE=http://127.0.0.1:8080/prod-api npm run dev
 ```
 
-切换只需要环境变量，页面与组件代码不用动。
+`NUXT_API_BASE` 只在服务端使用；后端未启动时页面会按接口异常兜底（列表空态 + 默认首页布局），不会白屏。内置 mock 数据已全部移除。
 
 ## 六、首页区块配置（后台可配首页布局）
 
@@ -375,7 +372,7 @@ NUXT_MOCK=false NUXT_API_BASE=http://127.0.0.1:8080/prod-api npm run dev
       {
         "blockKey": "banner", "blockType": "banner", "styleKey": "banner", "title": "",
         "rowNo": 1, "rowSpan": 1, "colStart": 4, "colSpan": 9, "moreLink": "",
-        "items": [{ "id": 2255, "imageUrl": "/images/demo/banner-1.jpg", "linkUrl": "",
+        "items": [{ "id": 2255, "imageUrl": "/profile/upload/2026/10/12/banner-1.jpg", "linkUrl": "",
                     "resourceType": 1, "resourceId": 412, "openType": 0, "sort": 1 }]
       },
       {
@@ -418,7 +415,6 @@ NUXT_MOCK=false NUXT_API_BASE=http://127.0.0.1:8080/prod-api npm run dev
 > **后端尚未实现时的兜底（重要）**：门户的 `/api/portal/home` 由门户服务端（Nitro）提供，不是直接打后端。规则是：
 > 1. 后端已实现 `GET /portal/home` → 用它的版块配置（后台布局立即生效），条目由各版块组件自行获取，响应带 `"source": "backend"`；
 > 2. 后端未实现 → 用 `utils/homeBlocks.ts` 的默认布局，逐个版块调用**现有接口**（`system/banner/portalList`、`article/article/menu/list`、`article/article/menu/info/{id}`）自行聚合，响应里带 `"source": "fallback"`；
-> 3. `NUXT_MOCK=true` → 走内置 mock 的聚合结果。
 >
 > 也就是说：`home_block` 表 / 后台接口没上线时，首页布局固定为默认那套、但内容照常取；上线后无需改前端，自动切到后台配置。
 
@@ -540,7 +536,7 @@ PUT /admin/home/layout
 | 5 | 通知公告 3 格 | 志愿服务 6 格 | 捐赠公示续 |
 | 6 | 友情链接（`friend_links`，栏目 417）12 格 | — | — |
 
-该布局同时是 `utils/homeBlocks.ts` 的 `DEFAULT_HOME_BLOCKS`、mock 种子与接口异常时的前端兜底。版块高度按老站实测值写在 `assets/css/home-blocks.css`（`.hb-{blockKey}`），新增版块不写则随内容撑开。
+该布局同时是 `utils/homeBlocks.ts` 的 `DEFAULT_HOME_BLOCKS` 与接口异常时的前端兜底。版块高度按老站实测值写在 `assets/css/home-blocks.css`（`.hb-{blockKey}`），新增版块不写则随内容撑开。
 
 ## 七、缺口与处理约定（2026-11-25 更新）
 
@@ -552,7 +548,7 @@ PUT /admin/home/layout
 | 4 | 轮播图 | 已提供 `GET /system/banner/portalList?limit=`（`data` 数组，字段见第三节），前端已切换并按版块 `limitCount` 限量 |
 | 5 | 父栏目聚合 | 前端按 `categoryId` 递归聚合子栏目文章（412 含 418/419…） |
 | 6 | 友情链接 | 复用文章列表的 `link` 字段，不单独建接口 |
-| 7 | 留言 / 报名 | 保持现有契约，接口就绪后 `NUXT_MOCK=false` 即切换 |
+| 7 | 留言 / 报名 | 保持现有契约，接口就绪后直接生效（前端已接真实接口） |
 | 8 | 站点信息（页脚） | 暂写在前端（版权、备案号、二维码），后续需要再做 `system/config` |
 | 9 | 搜索 | 暂不做，`menu/list` 的 `keyword` 先不加 |
 | 10 | 摘要 / 浏览量 | 接口不返回时前端不显示，不阻塞页面 |

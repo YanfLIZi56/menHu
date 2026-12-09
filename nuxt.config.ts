@@ -38,10 +38,8 @@ export default defineNuxtConfig({
     // 后端真实网关地址，只在服务端使用（Nitro 代理，天然规避浏览器跨域）
     // 例如 http://127.0.0.1:8080/prod-api
     apiBase: apiBaseEnv,
-    // 是否使用内置 mock 数据；正式联调时设置 NUXT_MOCK=false
-    mock: process.env.NUXT_MOCK !== 'false',
     public: {
-      // 前端统一走 /api/**，由 Nitro 转发或返回 mock
+      // 前端统一走 /api/**，由 Nitro 服务端转发到 apiBase
       apiPrefix: '/api',
       // 后端上传图片域名前缀；为空时保持接口返回的相对路径
       fileBase: fileBaseEnv,
