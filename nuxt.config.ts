@@ -19,7 +19,7 @@ export default defineNuxtConfig({
   // 全站 SSR，保证政务门户的 SEO / 收录
   ssr: true,
 
-  devtools: { enabled: process.env.NODE_ENV !== 'production' },
+  devtools: { enabled: false },
 
   css: [
     '~/assets/css/layui.css', // 老站依赖的 layui 基础样式（导航、面包屑、表格、按钮）
@@ -42,6 +42,8 @@ export default defineNuxtConfig({
       apiPrefix: '/api',
       // 后端上传图片域名前缀；为空时保持接口返回的相对路径
       fileBase: fileBaseEnv,
+      // 后台文章预览页 /article-preview 允许嵌入的源，逗号分隔（生产环境填后台域名）
+      previewOrigins: process.env.NUXT_PUBLIC_PREVIEW_ORIGINS || '',
       siteName: '汕头市红十字会 官方网站 www.stredcross.org.cn',
     },
   },

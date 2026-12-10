@@ -2,28 +2,7 @@
   <div class="w1200">
     <SiteBreadcrumb :items="breadcrumbItems" />
 
-    <div
-      class="newInfoContent mt"
-      style="background: #fff; min-height: 810px"
-    >
-      <div v-if="article">
-        <div class="title">
-          {{ article.title }}
-          <div class="more">时间：{{ article.publishTime }}</div>
-        </div>
-
-        <div v-if="isVideo" class="cen">
-          <video :src="article.link" controls style="width: 80%; margin: 50px auto" autoplay />
-        </div>
-
-        <div class="contents newInfoContents" v-html="article.content" />
-      </div>
-
-      <div v-else class="empty-state">
-        <p>内容不存在或已下线</p>
-        <NuxtLink to="/">返回首页</NuxtLink>
-      </div>
-    </div>
+    <ArticleDetail :article="article" />
     <div class="clearfix" />
   </div>
 </template>
@@ -84,11 +63,6 @@ const breadcrumbItems = computed(() => {
   }
   items.push({ title: '信息详情' })
   return items
-})
-
-const isVideo = computed(() => {
-  const link = (article.value?.link || '').toLowerCase()
-  return link.endsWith('.mp4') || link.endsWith('.m3u8')
 })
 
 if (error.value) {

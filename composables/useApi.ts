@@ -135,7 +135,7 @@ function resolveAsset(path: string | undefined, fileBase: string): string {
 }
 
 /** 正文里后台上传的图片也要补全域名，否则详情页 404；Office 附件改走 /preview 在线预览 */
-function rewriteContent(html: string, fileBase: string): string {
+export function rewriteContent(html: string, fileBase: string): string {
   if (!html) return html
   const out = fileBase
     ? html.replace(/(src|href)="\/profile\//g, (_m, attr) => `${attr}="${fileBase}/profile/`)
