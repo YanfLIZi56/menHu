@@ -16,7 +16,6 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   telemetry: false,
 
-  // 全站 SSR，保证政务门户的 SEO / 收录
   ssr: true,
 
   devtools: { enabled: false },
